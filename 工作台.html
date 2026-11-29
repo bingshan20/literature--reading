@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>文献工程 · 工作台（总入口）</title>
+<style>
+  :root {
+    --bg:#ffffff; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb;
+    --accent:#2563eb; --ok:#16a34a; --warn:#d97706; --err:#dc2626;
+    --card:#f9fafb; --deep:#eef2ff;
+  }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+         margin:0; padding:28px 36px; background:var(--bg); color:var(--text); line-height:1.65; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .subtitle { color:var(--muted); margin-bottom:22px; }
+  .subtitle b { color:var(--text); }
+  h2 { font-size:19px; margin:34px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--border); }
+  h3 { font-size:15px; margin:18px 0 8px; }
+  .kpis { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 16px; min-width:150px; }
+  .kpi .n { font-size:22px; font-weight:700; color:var(--accent); }
+  .kpi .t { font-size:12px; color:var(--muted); }
+  .kpi.warn .n { color:var(--warn); }
+  .kpi.err .n { color:var(--err); }
+  .core { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px; }
+  .corecard { flex:1 1 380px; border:1px solid var(--border); border-left:4px solid var(--accent);
+              border-radius:10px; background:var(--deep); padding:16px 18px; }
+  .corecard b a { font-size:16px; color:var(--accent); text-decoration:none; }
+  .corecard p { margin:8px 0 0; font-size:13px; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; }
+  .zone { border:1px solid var(--border); border-radius:10px; background:var(--card); padding:14px 16px; }
+  .zone.zA { border-left:4px solid #2563eb; }
+  .zone.zB { border-left:4px solid #0891b2; }
+  .zone.zC { border-left:4px solid #16a34a; }
+  .zone.zD { border-left:4px solid #d97706; }
+  .zone.zE { border-left:4px solid #9333ea; }
+  .zone.zF { border-left:4px solid #64748b; }
+  .zone h3 { margin-top:0; }
+  .zone ul { margin:6px 0 0; padding-left:18px; }
+  .zone li { margin:5px 0; font-size:13.5px; }
+  .zone a { color:var(--accent); text-decoration:none; }
+  .zone a:hover { text-decoration:underline; }
+  .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:99px; margin-left:6px; vertical-align:1px; }
+  .tag.new { background:#fee2e2; color:#b91c1c; }
+  .tag.orphan { background:#fef3c7; color:#b45309; }
+  .tag.dup { background:#e0e7ff; color:#4338ca; }
+  .tag.ok { background:#dcfce7; color:#15803d; }
+  .desc { color:var(--muted); font-size:12.5px; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px; }
+  th,td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--card); font-size:12.5px; color:var(--muted); }
+  .warnbox { border:1px solid #fde68a; background:#fffbeb; border-radius:10px; padding:14px 18px; margin:12px 0; }
+  .warnbox b { color:var(--warn); }
+  .timeline { border-left:3px solid var(--accent); margin:10px 0 10px 8px; padding-left:18px; }
+  .tl { position:relative; margin:9px 0; font-size:13.5px; }
+  .tl::before { content:""; position:absolute; left:-24px; top:7px; width:9px; height:9px;
+                border-radius:50%; background:var(--accent); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border);
+           color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+
+<h1>📚 文献工程 · 工作台</h1>
+<div class="subtitle">
+  <b>总入口</b>：~/myWork/LiteratureReading 全部产物的统一地图 · 生成于 2026-11-29 ·
+  统筹两大核心页（<a href="文献与三实验关联_图解版.html">图解版</a> ＋ <a href="paper/index.html">PDF 索引</a>），并登记游离与遗漏产物
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="n">61 + 6</div><div class="t">译稿条目（#1–#60/附 ＋ 增1–6）</div></div>
+  <div class="kpi"><div class="n">67</div><div class="t">bib 条目（67 key 全唯一）</div></div>
+  <div class="kpi"><div class="n">128 · 200MB</div><div class="t">paper/ 文件数 · 体积</div></div>
+  <div class="kpi"><div class="n">33</div><div class="t">Handbook 章节译稿</div></div>
+  <div class="kpi"><div class="n">12</div><div class="t">cognitive-control 早期译稿副本</div></div>
+  <div class="kpi"><div class="n">✅</div><div class="t">git 已提交并推送（2026-11-29，origin/main）</div></div>
+</div>
+
+<h2>一、两大核心页 · 分工与关系</h2>
+<div class="core">
+  <div class="corecard">
+    <b><a href="文献与三实验关联_图解版.html">📊 文献与三实验关联_图解版.html</a></b>（根目录）
+    <p><b>分析视角</b>：61＋6 件文献 × e1/e2/e3 关联总表、证据链图、逐篇详解卡（免读原文取要点）、⑧ 写作取用路径。<br>
+    适用：写论文决定「引什么、引在哪、说什么」。2026-11-29 状态：译稿链接全到位、分析正确性审计 PASS。</p>
+  </div>
+  <div class="corecard">
+    <b><a href="paper/index.html">🗂 paper/index.html</a></b>（paper/ 目录）
+    <p><b>文件视角</b>：67 件文献的 PDF / 译稿双链接、编号体系（#1–53 连续、54 占位跳过、#55–#60 增补、增1–6 §11）、arXiv 正式版核查附录。<br>
+    适用：找文件、核对书目信息与获取状态。2026-11-29 状态：§11 六篇表已建，全部链接零失效。</p>
+  </div>
+</div>
+<p class="desc">⚠️ 历史问题（本工作台建立原因）：此前两页互不链接、各自维护；且术语总表 / APA 对照 / bib / 核对报告等账本游离在两页之外。本页即统筹入口；两页顶部现均已加入口互跳。</p>
+
+<h2>二、产物地图（六大区）</h2>
+<div class="grid">
+
+  <div class="zone zA">
+    <h3>A · 入口与分析层</h3>
+    <ul>
+      <li><a href="文献与三实验关联_图解版.html">图解版</a> — 三实验关联总览<span class="tag ok">核心</span></li>
+      <li><a href="paper/index.html">paper/index.html</a> — PDF/译稿总索引<span class="tag ok">核心</span></li>
+    </ul>
+  </div>
+
+  <div class="zone zB">
+    <h3>B · PDF 原文库（paper/，200MB）</h3>
+    <ul>
+      <li><a href="paper/00_Handbook_Chapters_原文PDF片段_含翻译稿/">00_Handbook 章节</a>（6 PDF + 6 译稿）</li>
+      <li><a href="paper/01_Classic_Cognitive_Neuroscience/">01 经典认知神经</a> · <a href="paper/02_LLM_VLM_Cognition/">02 LLM/VLM</a>（16 PDF）</li>
+      <li><a href="paper/03_RT_and_Surprisal/">03 RT/Surprisal</a> · <a href="paper/04_Stroop_Decision_Neuroscience/">04 Stroop/决策神经</a>（含 #39/#41 OCR 版 + 文本）</li>
+      <li><a href="paper/05_Transformer_Architecture/">05 Transformer</a> · <a href="paper/06_Inverse_Scaling_Methodology/">06 逆缩放</a></li>
+      <li><a href="paper/07_Executive_Function_WM/">07 执行功能/WM</a>（#46–50、#58–60） · <a href="paper/08_Task_Switching/">08 任务切换</a></li>
+      <li><a href="paper/09_Inconsistencies_近似但不同文献/">09 近似但不同</a> · <a href="paper/10_Not_In_List_相关但非清单/">10 非清单相关</a> · <a href="paper/11_Language_and_Thought_语言与思维/">11 语言与思维（增1–4）</a></li>
+      <li><a href="paper/TheWileyHandbookofCognitiveControl/">Handbook 原文 36 片段</a> · <a href="paper/_核验存档_lit_pdf/">_核验存档_lit_pdf</a>（六篇核验副本）</li>
+    </ul>
+  </div>
+
+  <div class="zone zC">
+    <h3>C · 译稿库</h3>
+    <ul>
+      <li><a href="中文翻译稿/README.md">中文翻译稿/README.md</a> — 译稿总账（9 主题 60 件 + 增6）</li>
+      <li>主题目录：<a href="中文翻译稿/01_经典认知神经科学/">01</a> · <a href="中文翻译稿/02_LLM_VLM认知/">02</a> · <a href="中文翻译稿/03_RT与Surprisal/">03</a> · <a href="中文翻译稿/04_Stroop与决策神经科学/">04</a> · <a href="中文翻译稿/05_Transformer架构/">05</a> · <a href="中文翻译稿/06_逆缩放方法学/">06</a> · <a href="中文翻译稿/07_执行功能与工作记忆/">07</a> · <a href="中文翻译稿/08_任务切换/">08</a> · <a href="中文翻译稿/11_语言与思维/">11</a></li>
+      <li><a href="HandbookofCognitiveControl/00-各章内容概要.md">HandbookofCognitiveControl/</a> — 33 章全文译 + 各章概要 + <a href="HandbookofCognitiveControl/04-冲突适应_一致性序列效应_思维导图.md">Ch4 冲突适应思维导图</a></li>
+      <li><a href="cognitive-control/">cognitive-control/</a> — 12 件早期译稿副本（2026-10-09 质检确认与权威版逐字节一致）<span class="tag dup">副本</span></li>
+    </ul>
+  </div>
+
+  <div class="zone zD">
+    <h3>D · 账本层</h3>
+    <ul>
+      <li><a href="学位论文参考文献.bib">学位论文参考文献.bib</a> — 67 条，可直导 Zotero/LaTeX</li>
+      <li><a href="中文翻译稿/译文要点.md">译文要点.md</a> — 逐篇定位/发现/关联速览</li>
+      <li><a href="中文翻译稿/参考文献_APA对照.md">参考文献_APA对照.md</a> — APA 7 + 引用状态速查（正式版可用 49 条）</li>
+      <li><a href="中文翻译稿/术语总表.md">术语总表.md</a> — 译名定案总表<span class="tag new">游离</span></li>
+      <li><a href="中文翻译稿/翻译疑问要点.md">翻译疑问要点.md</a> — 存疑点 / OCR / 来源核验审计</li>
+      <li><a href="paper/核对报告.md">paper/核对报告.md</a> — 清单 ↔ 本地文件核对<span class="tag new">游离</span></li>
+    </ul>
+  </div>
+
+  <div class="zone zE">
+    <h3>E · 论文设计层（myPaperDesign/）</h3>
+    <ul>
+      <li><a href="myPaperDesign/实验一重设计方案.md">实验一重设计方案</a> · <a href="myPaperDesign/实验二重设计方案.md">实验二</a> · <a href="myPaperDesign/实验三重设计方案.md">实验三</a> · <a href="myPaperDesign/实验二_阶段三移交材料.md">实验二阶段三移交</a></li>
+      <li><a href="myPaperDesign/三实验刺激材料设计文档.md">三实验刺激材料设计文档</a> · <a href="myPaperDesign/图片资产生成_需求与架构说明.md">图片资产需求/架构</a> · <a href="myPaperDesign/图片资产生成规范.md">生成规范</a> · <a href="myPaperDesign/试次清单生成_需求与架构说明.md">试次清单需求/架构</a> · <a href="myPaperDesign/试次清单生成规范.md">生成规范</a> · <a href="myPaperDesign/推理脚本规范.md">推理脚本规范</a></li>
+      <li><a href="myPaperDesign/论文设计审阅意见_研究内容和设计0311.md">论文设计审阅意见_0311</a></li>
+      <li>Cursor 分步指令包：<a href="myPaperDesign/Cursor分步执行指令包_试次清单生成.md">试次清单</a> · <a href="myPaperDesign/Cursor分步执行指令包_推理运行.md">推理运行</a> · <a href="myPaperDesign/Cursor分步执行指令包_图片资产生成.md">图片资产</a></li>
+      <li>myPaperDesign/outputs/（三实验分篇设计）：<a href="myPaperDesign/outputs/三实验总览与理论框架.md">总览与理论框架</a> · <a href="myPaperDesign/outputs/实验一_色字Stroop.md">实验一 色字Stroop</a> · <a href="myPaperDesign/outputs/实验二_任务集切换.md">实验二 任务集切换</a> · <a href="myPaperDesign/outputs/实验三_N-back.md">实验三 N-back</a> · <a href="myPaperDesign/outputs/导师汇报_三范式实验设计总览.html">导师汇报 HTML</a><span class="tag orphan">游离</span></li>
+      <li class="desc">这批文档完全游离在两个核心页之外——它们属于论文设计，不是文献，但长期放在文献库里，建议后续迁移或在工作台（本页）定位。</li>
+    </ul>
+  </div>
+
+  <div class="zone zF">
+    <h3>F · 论文侧联动（在毕业论文工作区）</h3>
+    <ul>
+      <li>论文引用文献总清单（N1–N22 缺口台账）：<a href="../../WorkBuddy/2026-09-01-10-36-31/outputs/论文引用文献总清单_2026-09-12.md">outputs/论文引用文献总清单_2026-09-12.md</a></li>
+      <li><a href="翻译收官盘点_对论文的指导与可执行项_2026-09-17.md">翻译收官盘点_对论文的指导与可执行项_2026-09-17.md</a> — 唯一版本即本目录（论文工作区已无原件）</li>
+      <li><a href="最新文献调研与论文修正建议.md">最新文献调研与论文修正建议</a>（2026-09-12 检索）— 〔新分析〕三项已落地论文侧 zero_cost_report</li>
+      <li><a href="文献图解版分析审计_2026-11-29.md">文献图解版分析审计_2026-11-29.md</a> — 三层程序化审计：分析正确性 PASS、引用覆盖 34+6/67、<b>15 篇 ● 级文献未进论文正文</b> / TTFT ex-Gaussian 缺口<span class="tag new">论文侧联动</span></li>
+      <li class="desc">跨工作区链接在本地 file:// 打开有效；网页预览下可能不可达，路径已标注。</li>
+    </ul>
+  </div>
+</div>
+
+<h2>三、遗漏 / 游离 / 待裁决清单（本次盘点核心产出）</h2>
+
+<table>
+  <tr><th>#</th><th>事项</th><th>性质</th><th>说明与建议</th></tr>
+  <tr>
+    <td>1</td>
+    <td><b>git 未提交变更 39 项</b></td>
+    <td>✅ 已处理（2026-11-29）</td>
+    <td>最后提交原停在 2026-09-03；2026-11-29 已 commit + push 至 origin/main，近三个月产物全部纳入版本保护。</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>文献图解版分析审计_2026-11-29.md</td>
+    <td>✅ 已收口（F 区）</td>
+    <td>三层审计：引用覆盖 34+6/67，<b>15 篇 ● 级文献未进论文正文</b>（其中 4 篇已由论文侧当日补引，剩 11 篇待写作时取用；TTFT ex-Gaussian 分解是「分析指出但未做」的真实缺口）。2026-11-29 按用户指示移入 F 区，写作时可直接取用。</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>最新文献调研与论文修正建议.md（09-12）<br>翻译收官盘点_…_2026-09-17.md</td>
+    <td>游离</td>
+    <td>两份论文指导文档躺在根目录，index 与图解版均未链接。内容仍有效（调研的〔新分析〕已全部落地论文侧）。</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>中文翻译稿/术语总表.md（36KB）<br>paper/核对报告.md（10KB）</td>
+    <td>游离账本</td>
+    <td>两份账本此前从 index.html / 图解版均不可达（index 只链了译文要点与翻译疑问要点）。本页 D 区已收口。</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>myPaperDesign/（20 文件）</td>
+    <td>⏸ 待裁决（暂缓）</td>
+    <td>论文设计材料（三实验重设计、刺激规范、Cursor 指令包）放在文献库里，与文献无关。用户 2026-11-29 指示：先不管，保留在待裁决，后续再处理；本页 E 区保留定位链接。</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Working Memory Capacity of ChatGPT 的全文翻译.pdf（4.3MB）</td>
+    <td>✅ 已删除（2026-11-29）</td>
+    <td>用户裁定删除；已移入系统废纸篓（可恢复）。权威版为中文翻译稿/02 里的 md 译稿，不受影响。</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>文献与三实验关联_图解版.html2VzqBp（200KB）</td>
+    <td>✅ 已删除（2026-11-29）</td>
+    <td>用户裁定删除；已移入系统废纸篓（可恢复）。正式版图解版未受影响。</td>
+  </tr>
+  <tr>
+    <td>8</td>
+    <td>cognitive-control/（12 件）</td>
+    <td>副本</td>
+    <td>早期译稿目录，2026-10-09 质检确认与权威版逐字节一致。保留无害，但注意勿在此目录里改稿（改了会被权威版覆盖语义混淆）。</td>
+  </tr>
+  <tr>
+    <td>9</td>
+    <td>WorkBuddy 工作区根目录 15 个译稿 md</td>
+    <td>副本（库外）</td>
+    <td>项目早期在工作区根目录产的译稿，权威版已全部在中文翻译稿/ 与 HandbookofCognitiveControl/。建议择期清理（库外，不急）。</td>
+  </tr>
+  <tr>
+    <td>10</td>
+    <td>根 README.md（仅 22 字符）</td>
+    <td>空壳</td>
+    <td>本轮已充实为工作台指引（见根目录 README.md）。</td>
+  </tr>
+</table>
+
+<h2>四、项目时间线（关键里程碑）</h2>
+<div class="timeline">
+  <div class="tl"><b>2026-07-31</b> — 项目启动（Handbook 章节翻译起）</div>
+  <div class="tl"><b>2026-08-11</b> — git 首次提交 · <b>09-03</b> 第二次推送（此后未再提交 ⚠️）</div>
+  <div class="tl"><b>2026-09-12</b> — 最新文献调研与论文修正建议（三项零成本分析指引）</div>
+  <div class="tl"><b>2026-09-14</b> — 文献补下 170 PDF · <b>09-15/16</b> 54/54 全清单译毕收官（#39/#41 OCR 解阻塞）</div>
+  <div class="tl"><b>2026-09-17</b> — 翻译收官盘点（对论文的可执行项）</div>
+  <div class="tl"><b>2026-10-08</b> — 图解版详解版生成（54 篇） · <b>10-09</b> 全库译稿质检（术语统一）</div>
+  <div class="tl"><b>2026-10-10</b> — #55/#56/#57 增补（58 件）· APA 对照表生成</div>
+  <div class="tl"><b>2026-10-11</b> — #58/#59/#60 入库（61 件）· de Jong 2000 退出并删 bib 条目</div>
+  <div class="tl"><b>2026-11-28</b> — 增补六篇（语言—思维 × 任务规则）PDF 归档</div>
+  <div class="tl"><b>2026-11-29</b> — 六篇全文译＋全套账本入库（67 bib）· 图解版分析审计 PASS · <b>本工作台建成</b></div>
+</div>
+
+<h2>五、使用建议（每周期的打开顺序）</h2>
+<div class="warnbox">
+  <b>写作时</b>：本页 → 图解版（查关联与说法）→ 总表「📝 译稿」深读 → 论文侧核对审计报告的缺口清单。<br>
+  <b>找文件时</b>：本页 → paper/index.html（编号定位）→ PDF/译稿直链。<br>
+  <b>引文格式</b>：本页 → 参考文献_APA对照.md → bib key（67 条）。
+</div>
+
+<footer>
+  <p><b>生成</b>：2026-11-29 · 工作台 v1 · 由全目录程序化盘点产出（链接已逐条 os.path.exists 校验）<br>
+  <b>维护约定</b>：新增产物后在本页对应区加一行；账本层只增不改口径；「待裁决」项处理完请更新 §三 表格。</p>
+</footer>
+
+</body>
+</html>

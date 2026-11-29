@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学位论文引用文献索引</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --err: #dc2626;
+      --card: #f9fafb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      margin: 0; padding: 24px 32px;
+      background: var(--bg); color: var(--text);
+      line-height: 1.65;
+    }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); margin-bottom: 24px; }
+    .summary {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .summary span {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 14px; font-size: 14px;
+    }
+    .summary .ok { color: var(--ok); border-color: #bbf7d0; background: #f0fdf4; }
+    .summary .warn { color: var(--warn); border-color: #fde68a; background: #fffbeb; }
+    .summary .err { color: var(--err); border-color: #fecaca; background: #fef2f2; }
+    .toc { margin-bottom: 28px; padding: 14px 18px; background: #f3f4f6; border-radius: 10px; }
+    .toc ul { margin: 0; padding-left: 20px; }
+    .toc li { margin: 4px 0; }
+    .toc a { color: var(--accent); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    h2 {
+      font-size: 20px; margin-top: 34px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--card); font-weight: 600; }
+    tr:hover { background: #f9fafb; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .status { font-weight: 600; white-space: nowrap; }
+    .status.ok { color: var(--ok); }
+    .status.warn { color: var(--warn); }
+    .status.err { color: var(--err); }
+    .note { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .badge {
+      display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px;
+      margin-left: 6px; font-weight: 600;
+    }
+    .badge.pdf { background: #dbeafe; color: #1e40af; }
+    .badge.html { background: #fef3c7; color: #92400e; }
+    .badge.md { background: #e5e7eb; color: #374151; }
+    .missing-box {
+      margin-top: 10px; padding: 12px 16px; border-radius: 8px;
+      background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+    }
+    .section-desc { color: var(--muted); margin-top: 6px; font-size: 14px; }
+    .file-size { color: var(--muted); font-size: 12px; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <h1>学位论文引用文献索引</h1>
+  <div class="subtitle">来源：论文引用文献总清单（52 篇），与 myWork + 工作区已下载 PDF 核对整理</div>
+  <p style="margin:0 0 18px;padding:10px 14px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;font-size:14px">
+    <a href="../工作台.html" style="color:#2563eb;font-weight:700">🏠 返回工作台（总入口）</a>
+    &nbsp;·&nbsp;
+    <a href="../文献与三实验关联_图解版.html" style="color:#2563eb">📊 三实验关联图解版（分析视角）</a>
+    &nbsp;·&nbsp;
+    <a href="../学位论文参考文献.bib" style="color:#2563eb">📚 BibTeX（67 条）</a>
+  </p>
+
+  <div class="summary">
+    <span class="ok">✅ 已定位可打开：52 篇 + 附录 2 条（Logan 1988、Waszak 2003）= 54 条（本地 PDF/HTML）</span>
+    <span class="warn">⚠️ 已到位但需标注：1 篇（#35 仅 arXiv 预印本，无正式会议/期刊接收）</span>
+    <span class="err">❌ 缺失未找到：0 条</span>
+    <span class="ok">📌 2026-11-28 增补六篇（增1–增6，语言—思维 × 任务规则）：PDF + 全文译稿均已到位</span>
+    <span class="warn">⚠️ 近似但不一致：0 篇</span>
+    <span class="ok">🔁 arXiv → 正式版已替换：5 篇（#13、#18、#33、#35、#36）；其中 #33/EMNLP、#36/ACL 全文为相机版</span>
+  </div>
+
+  <div class="toc">
+    <strong>目录</strong>
+    <ul>
+      <li><a href="#handbook">00. Wiley Handbook 章节（原文 PDF 片段 + 翻译稿）</a></li>
+      <li><a href="#classic">01. 经典认知神经科学</a></li>
+      <li><a href="#llm">02. LLM / VLM 认知研究</a></li>
+      <li><a href="#rt">03. 反应时与 Surprisal 理论</a></li>
+      <li><a href="#stroop">04. Stroop / 决策神经科学</a></li>
+      <li><a href="#arch">05. Transformer 架构</a></li>
+      <li><a href="#inverse">06. Inverse Scaling / 方法论</a></li>
+      <li><a href="#ef">07. 执行功能 / 工作记忆</a></li>
+      <li><a href="#switch">08. 任务集切换</a></li>
+      <li><a href="#inconsistencies">09. 近似但不同文献</a></li>
+      <li><a href="#extra">10. 非清单但相关文献</a></li>
+      <li><a href="#newpapers">11. 2026-11-28 增补六篇（增1–增6，PDF + 译稿）</a></li>
+      <li><a href="#missing">附录：缺失清单</a></li>
+      <li><a href="#arxiv-check">附录 A：arXiv 正式版核查（13 条）</a></li>
+    </ul>
+  </div>
+
+  <h2 id="handbook">00. Wiley Handbook of Cognitive Control 章节</h2>
+  <div class="section-desc">已定位 The Wiley Handbook of Cognitive Control 原文 PDF 片段（用户新拷贝至 <code>paper/TheWileyHandbookofCognitiveControl</code>），并已按章节复制到 <code>00_Handbook_Chapters_原文PDF片段_含翻译稿</code>。每行提供原文 PDF 片段与中文翻译稿两个链接。</div>
+  <table>
+    <tr><th>#</th><th>文献</th><th>状态</th><th>本地文件</th></tr>
+    <tr><td>1</td><td>Cohen, J. D. (2017). Cognitive control: Core constructs and current considerations.</td><td class="status ok">✅ 已到位（原文 PDF 片段 + 翻译稿）</td><td><a href="00_Handbook_Chapters_原文PDF片段_含翻译稿/01_Cohen_2017_Core_constructs_TheWileyHandbook_p14-40.pdf" target="_blank">PDF 片段<span class="badge pdf">pdf</span></a> · <a href="00_Handbook_Chapters_原文PDF片段_含翻译稿/01-认知控制_核心构念与当前思考_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>2</td><td>Monsell, S. (2017). Task set regulation.</td><td class="status ok">✅ 已到位（原文 PDF 片段 + 翻译稿）</td><td><a href="00_Handbook_Chapters_原文PDF片段_含翻译稿/02_Monsell_2017_Task_set_regulation_TheWileyHandbook_p41-61.pdf" target="_blank">PDF 片段<span class="badge pdf">pdf</span></a> · <a href="00_Handbook_Chapters_原文PDF片段_含翻译稿/02-任务集调节_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>3</td><td>Meier, M. E., & Kane, M. J. (2017). Attentional control and working memory capacity.</td><td class="status ok">✅ 已到位（原文 PDF 片段 + 翻译稿）</td><td><a href="00_Handbook_Chapters_原文PDF片段_含翻译稿/03_Meier_Kane_2017_Attentional_control_WM_capacity_TheWileyHandbook_p62-75.pdf" target="_blank">PDF 片段<span class="badge pdf">pdf</span></a> · <a href="00_Handbook_Chapters_原文PDF片段_含翻译稿/03-注意控制与工作记忆容量_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>4</td><td>Egner, T. (2017). Conflict adaptation: Past, present, and future of the congruency sequence effect.</td><td class="status ok">✅ 已到位（原文 PDF 片段 + 翻译稿）</td><td><a href="00_Handbook_Chapters_原文PDF片段_含翻译稿/04_Egner_2017_Conflict_adaptation_TheWileyHandbook_p76-90.pdf" target="_blank">PDF 片段<span class="badge pdf">pdf</span></a> · <a href="00_Handbook_Chapters_原文PDF片段_含翻译稿/04-冲突适应_一致性序列效应_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>5</td><td>Bugg, J. M. (2017). Context, conflict, and control.</td><td class="status ok">✅ 已到位（原文 PDF 片段 + 翻译稿）</td><td><a href="00_Handbook_Chapters_原文PDF片段_含翻译稿/05_Bugg_2017_Context_conflict_control_TheWileyHandbook_p91-108.pdf" target="_blank">PDF 片段<span class="badge pdf">pdf</span></a> · <a href="00_Handbook_Chapters_原文PDF片段_含翻译稿/05-情境冲突与控制.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>6</td><td>Verbruggen, F., & Logan, G. D. (2017). Control in response inhibition.</td><td class="status ok">✅ 已到位（原文 PDF 片段 + 翻译稿）</td><td><a href="00_Handbook_Chapters_原文PDF片段_含翻译稿/06_Verbruggen_Logan_2017_Control_in_response_inhibition_TheWileyHandbook_p109-122.pdf" target="_blank">PDF 片段<span class="badge pdf">pdf</span></a> · <a href="00_Handbook_Chapters_原文PDF片段_含翻译稿/06-反应抑制中的控制.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+  </table>
+
+  <h2 id="classic">01. 经典认知神经科学</h2>
+  <table>
+    <tr><th>#</th><th>文献</th><th>状态</th><th>本地文件</th></tr>
+    <tr><td>7</td><td>Miller, E. K., & Cohen, J. D. (2001). An integrative theory of prefrontal cortex function. <em>Annual Review of Neuroscience</em>, 24, 167–202.</td><td class="status ok">✅ 已到位</td><td><a href="01_Classic_Cognitive_Neuroscience/07_Miller_Cohen_2001_Integrative_theory_of_PFC.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/01_经典认知神经科学/前额叶皮层功能的整合理论_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+  </table>
+
+  <h2 id="llm">02. LLM / VLM 认知研究</h2>
+  <div class="section-desc">带 <span class="badge md">md</span> 的链接是中文翻译稿，位于 myWork/LiteratureReading/中文翻译稿/（按主题分类存放）。翻译中的存疑点与术语定案统一记录于 <a href="../中文翻译稿/翻译疑问要点.md" target="_blank">翻译疑问要点.md</a>；各篇译文的核心要点速览见 <a href="../中文翻译稿/译文要点.md" target="_blank">译文要点.md</a>。</div>
+  <table>
+    <tr><th>#</th><th>文献</th><th>状态</th><th>原文 / 翻译</th></tr>
+    <tr><td>8</td><td>Binz, M., & Schulz, E. (2023). Using cognitive psychology to understand GPT-3. <em>PNAS</em>.</td><td class="status ok">✅ 已到位</td><td><a href="02_LLM_VLM_Cognition/08_Binz_Schulz_2023_Using_cognitive_psychology_to_understand_GPT3.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/运用认知心理学理解GPT-3_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>9</td><td>Webb, T., Holyoak, K. J., & Lu, H. (2023). Emergent analogical reasoning in large language models. <em>Nature Human Behaviour</em>.</td><td class="status ok">✅ 已到位</td><td><a href="02_LLM_VLM_Cognition/09_Webb_Holyoak_Lu_2023_Emergent_analogical_reasoning_in_LLMs.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/大语言模型中的涌现类比推理_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>10</td><td>Hagendorff, T., Dasgupta, I., & Binz, M. (2023). Machine psychology. arXiv:2303.13988.</td><td class="status ok">✅ 已到位</td><td><a href="02_LLM_VLM_Cognition/10_Hagendorff_Dasgupta_2023_Machine_psychology.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/机器心理学_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>11</td><td>de Langis, K., et al. (2026). Strong memory, weak control: An empirical study of executive functioning in LLMs. <em>EACL 2026</em>.</td><td class="status ok">✅ 已到位</td><td><a href="02_LLM_VLM_Cognition/11_deLangis_etal_2026_Strong_memory_weak_control.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/强记忆弱控制_LLM执行功能实证研究_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>12</td><td>Patel, S. C., Wang, H., & Fan, J. (2026). Deficient executive control in transformer attention. <em>PNAS Nexus</em>, 5(6), pgag149.</td><td class="status ok">✅ 已到位</td><td><a href="02_LLM_VLM_Cognition/12_Patel_Wang_Fan_2026_Deficient_executive_control_in_transformer_attention.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/Transformer注意力中的执行控制缺陷_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/Transformer注意力执行控制缺陷_补充材料_中文翻译.md" target="_blank">补充材料<span class="badge md">md</span></a></td></tr>
+    <tr><td>13</td><td>Gong, D., Wan, X., & Wang, D. (2024). Working memory capacity of ChatGPT: An empirical study. <em>AAAI-24</em>, 38(9), 10048–10056. arXiv:2305.03731（清单原写 arXiv:2303.12712 是错的，那是 Bubeck 等"Sparks of AGI"）。</td><td class="status ok">✅ 已到位（AAAI-24 正式版）</td><td><a href="02_LLM_VLM_Cognition/13_Gong_etal_2023_Working_memory_capacity_of_ChatGPT_AAAI2024.pdf" target="_blank">PDF (AAAI)<span class="badge pdf">pdf</span></a> · <a href="02_LLM_VLM_Cognition/13_Gong_etal_2023_Working_memory_capacity_of_ChatGPT_arXiv2305.03731.pdf" target="_blank">PDF (arXiv)<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/ChatGPT工作记忆容量_实证研究_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>14</td><td>Gong, D., & Zhang, H. (2024). Self-attention limits working memory capacity of transformer-based models. NeurIPS 2024 Workshop on Behavioral ML, arXiv:2409.10715.</td><td class="status ok">✅ 已到位（arXiv v2，workshop 即最终版）</td><td><a href="02_LLM_VLM_Cognition/14_Gong_Zhang_2024_Self_attention_limits_WM_capacity_arXiv_v2.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/自注意力限制Transformer模型工作记忆容量_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>15</td><td>Hu, X., & Lewis, R. L. (2025). Do language models understand the cognitive tasks given to them? Investigations with the N-back paradigm. <em>Findings of ACL 2025</em>.</td><td class="status ok">✅ 已到位</td><td><a href="02_LLM_VLM_Cognition/15_Hu_Lewis_2025_Do_LMs_understand_cognitive_tasks_Nback.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/N-Back范式下语言模型是否理解所给认知任务_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>16</td><td>Hu, X. (2025). Conflict adaptation in vision-language models. arXiv:2510.24804.</td><td class="status ok">✅ 已到位</td><td><a href="02_LLM_VLM_Cognition/16_Hu_2025_Conflict_adaptation_in_VLMs.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/视觉语言模型中的冲突适应_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>17</td><td>Wang, B., Li, Y., Qiao, Y., et al. (2026). Increasing computation resolves conflicts in vision-language models. arXiv:2505.18969.</td><td class="status ok">✅ 已到位</td><td><a href="02_LLM_VLM_Cognition/17_Wang_etal_2026_Increasing_computation_resolves_conflicts_in_VLMs.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/增加计算量解决视觉语言模型中的冲突_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>18</td><td>Kaushal, A., & Mahowald, K. (2022). What do tokens know about their characters and how do they know it? <em>NAACL 2022</em>, pp. 2487–2507. arXiv:2206.02608. DOI: 10.18653/v1/2022.naacl-main.179.</td><td class="status ok">✅ 已到位（NAACL 2022 正式版）</td><td><a href="02_LLM_VLM_Cognition/18_Kaushal_Mahowald_2022_What_do_tokens_know_about_characters_NAACL2022.pdf" target="_blank">PDF (NAACL)<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/词元知道关于其字符的什么信息_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>19</td><td>Sclar, M., Choi, Y., Tsvetkov, Y., & Suhr, A. (2024). Quantifying language models' sensitivity to spurious features in prompt design. <em>ICLR 2024</em>.</td><td class="status ok">✅ 已到位</td><td><a href="02_LLM_VLM_Cognition/19_Sclar_etal_2024_Quantifying_sensitivity_to_spurious_features_in_prompt_design.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/量化语言模型对提示设计中虚假特征的敏感性_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>20</td><td>Hou, D., Jiang, L., Lin, F., & Yamada, K. D. (2026). CogArena: 大语言模型认知能力结构的多方法评估. arXiv:2606.09843.</td><td class="status ok">✅ 已到位</td><td><a href="02_LLM_VLM_Cognition/20_Hou_etal_2026_CogArena_multimethod_evaluation.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/CogArena_LLM认知能力结构多方法评估_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+      <tr><td>56</td><td>Teker et al. (2026). What is the Color of RED? Vision–Language Models Prefer to Read Rather Than See. ICLR 2026 在审（OpenReview crjpuxuvs6，双盲匿名版；据配套 GitHub 仓库 NurbukeTeker/vlm-stroop-conflict 溯源）.</td><td class="status ok">✅ 已到位（用户手动下载）</td><td><a href="02_LLM_VLM_Cognition/56_Teker_etal_2026_What_is_the_Color_of_RED_VLMs_prefer_to_read.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/56-Teker2026-RED是什么颜色_VLM偏好读而非看_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+      <tr><td>57</td><td>Hu, X., Angstadt, M., Storks, S., Huang, Z., Taxali, A., Weigard, A., Lewis, R. L., &amp; Sripada, C. (2026). Conflict and congruency effects in large language models: In-weight and in-context competition in a verbal conflict task. arXiv:2608.11510.</td><td class="status ok">✅ 已到位</td><td><a href="02_LLM_VLM_Cognition/57_Hu_etal_2026_Conflict_congruency_effects_LLMs_verbal_conflict_task.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/02_LLM_VLM认知/57-Hu2026-LLM冲突与一致性效应_权重内与上下文竞争_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+  </table>
+
+  <h2 id="rt">03. 反应时与 Surprisal 理论</h2>
+  <table>
+    <tr><th>#</th><th>文献</th><th>状态</th><th>本地文件</th></tr>
+    <tr><td>21</td><td>Hale, J. (2001). A probabilistic Earley parser as a psycholinguistic model. <em>Proc. NAACL</em>.</td><td class="status ok">✅ 已到位</td><td><a href="03_RT_and_Surprisal/21_Hale_2001_Probabilistic_Earley_parser.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/03_RT与Surprisal/21-Hale2001-概率Earley解析器作为心理语言学模型_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>22</td><td>Levy, R. (2008). Expectation-based syntactic comprehension. <em>Cognition</em>, 106(3), 1126–1177.</td><td class="status ok">✅ 已到位</td><td><a href="03_RT_and_Surprisal/22_Levy_2008_Expectation_based_syntactic_comprehension.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/03_RT与Surprisal/22-Levy2008-基于预期的句法理解_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>23</td><td>Smith, N. J., & Levy, R. (2013). The effect of word predictability on reading time is logarithmic. <em>Cognition</em>, 128(3), 302–319.</td><td class="status ok">✅ 已到位</td><td><a href="03_RT_and_Surprisal/23_Smith_Levy_2013_Word_predictability_reading_time_logarithmic.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/03_RT与Surprisal/23-SmithLevy2013-词可预测性对阅读时间的效应是对数的_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>24</td><td>Shain, C., Meister, C., Pimentel, T., Cotterell, R., & Levy, R. (2024). Large-scale evidence for logarithmic effects of word predictability on reading time. <em>PNAS</em>, 121(10), e2307876121.</td><td class="status ok">✅ 已到位</td><td><a href="03_RT_and_Surprisal/24_Shain_etal_2024_Large_scale_evidence_logarithmic_effects.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/03_RT与Surprisal/24-Shainetal2024-词可预测性对阅读时间对数效应的大规模证据_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>25</td><td>Pimentel, T., Meister, C., Wilcox, E. G., Cotterell, R., & Levy, R. (2023). On the effect of anticipation on reading times. <em>TACL</em>, 11, 1624–1642. DOI: 10.1162/tacl_a_00603.</td><td class="status ok">✅ 已到位（arXiv 预印本 / TACL 正式版）</td><td><a href="03_RT_and_Surprisal/25_Pimentel_etal_2023_On_effect_of_anticipation_on_reading_times_arXiv.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/03_RT与Surprisal/25-Pimentel等2023-论预期对阅读时间的影响_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>26</td><td>Wilcox, E. G., Pimentel, T., Meister, C., Cotterell, R., & Levy, R. (2023). Testing the predictions of surprisal theory in 11 languages. <em>TACL</em>, 11, 1451–1470.</td><td class="status ok">✅ 已到位（TACL 正式版）</td><td><a href="03_RT_and_Surprisal/26_Wilcox_etal_2023_Testing_predictions_surprisal_11_languages_TACL.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/03_RT与Surprisal/26-Wilcox等2023-跨11种语言检验惊异度理论预测_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+  </table>
+
+  <h2 id="stroop">04. Stroop / 决策神经科学</h2>
+  <table>
+    <tr><th>#</th><th>文献</th><th>状态</th><th>本地文件</th></tr>
+    <tr><td>27</td><td>Ratcliff, R. (1978). A theory of memory retrieval. <em>Psychological Review</em>, 85(2), 59–108.</td><td class="status ok">✅ 已到位</td><td><a href="04_Stroop_Decision_Neuroscience/27_Ratcliff_1978_Theory_of_memory_retrieval.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/04_Stroop与决策神经科学/27-Ratcliff1978-记忆提取的理论_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>28</td><td>Cohen, J. D., Dunbar, K., & McClelland, J. L. (1990). On the control of automatic processes: A parallel distributed processing account of the Stroop effect. <em>Psychological Review</em>, 97(3), 332–361.</td><td class="status ok">✅ 已到位</td><td><a href="04_Stroop_Decision_Neuroscience/28_Cohen_Dunbar_McClelland_1990_Control_of_automatic_processes_Stroop.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/04_Stroop与决策神经科学/28-CohenDunbarMcClelland1990-自动过程的控制_Stroop效应的PDP解释_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>38</td><td>MacLeod, C. M. (1991). Half a century of research on the Stroop effect: An integrative review. <em>Psychological Bulletin</em>, 109(2), 163–203.</td><td class="status ok">✅ 已到位</td><td><a href="04_Stroop_Decision_Neuroscience/38_MacLeod_1991_Half_a_century_of_research_on_the_Stroop_effect.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/04_Stroop与决策神经科学/38-MacLeod1991-Stroop效应研究半个世纪的整合性综述_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>39</td><td>MacLeod, C. M., & Dunbar, K. (1988). Training and Stroop-like interference: Evidence for a continuum of automaticity. <em>JEP: Learning, Memory, and Cognition</em>, 14(1), 126–135.</td><td class="status ok">✅ 已到位（扫描件 + 本地 OCR 文字层版）</td><td><a href="04_Stroop_Decision_Neuroscience/39_MacLeod_Dunbar_1988_Training_and_Stroop_like_interference.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="04_Stroop_Decision_Neuroscience/39_MacLeod_Dunbar_1988_Training_and_Stroop_like_interference_OCR.pdf" target="_blank">OCR版<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/04_Stroop与决策神经科学/39-MacLeodDunbar1988-训练与Stroop类似干扰_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>40</td><td>Kornblum, S., Hasbroucq, T., & Osman, A. (1990). Dimensional overlap: Cognitive basis for stimulus-response compatibility—A model and taxonomy. <em>Psychological Review</em>, 97(2), 253–270.</td><td class="status ok">✅ 已到位</td><td><a href="04_Stroop_Decision_Neuroscience/40_Kornblum_Hasbroucq_Osman_1990_Dimensional_overlap_PsychReview.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/04_Stroop与决策神经科学/40-Kornblum等1990-维度重叠_S-R兼容性的认知基础_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>41</td><td>Botvinick, M. M., Braver, T. S., Barch, D. M., Carter, C. S., & Cohen, J. D. (2001). Conflict monitoring and cognitive control. <em>Psychological Review</em>, 108(3), 624–652.</td><td class="status ok">✅ 已到位（扫描件 + 本地 OCR 文字层版）</td><td><a href="04_Stroop_Decision_Neuroscience/41_Botvinick_etal_2001_Conflict_monitoring_and_cognitive_control.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="04_Stroop_Decision_Neuroscience/41_Botvinick_etal_2001_Conflict_monitoring_and_cognitive_control_OCR.pdf" target="_blank">OCR版<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/04_Stroop与决策神经科学/41-Botvinick2001-冲突监测与认知控制_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>42</td><td>Egner, T. (2008). Multiple conflict-driven control mechanisms in the human brain. <em>Trends in Cognitive Sciences</em>, 12(10), 374–380.</td><td class="status ok">✅ 已到位</td><td><a href="04_Stroop_Decision_Neuroscience/42_Egner_2008_Multiple_conflict_driven_control_mechanisms_TICS.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/04_Stroop与决策神经科学/42-Egner2008-人脑中的多重冲突驱动控制机制_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>43</td><td>Schmidt, J. R., & Weissman, D. H. (2014). Congruency sequence effects without feature integration or contingency learning confounds. <em>PLOS ONE</em>, 9(7), e102337.</td><td class="status ok">✅ 已到位（PLOS OA）</td><td><a href="04_Stroop_Decision_Neuroscience/43_Schmidt_Weissman_2014_Congruency_sequence_effects_PLOS.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/04_Stroop与决策神经科学/43-SchmidtWeissman2014-无特征整合与偶然性学习混淆的一致性序列效应_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>44</td><td>Steinhauser, M., & Hübner, R. (2009). Distinguishing response conflict and task conflict in the Stroop task: Evidence from ex-Gaussian distribution analysis. <em>JEP: Human Perception and Performance</em>, 35(5), 1398–1412. DOI: 10.1037/a0016467.</td><td class="status ok">✅ 已到位</td><td><a href="04_Stroop_Decision_Neuroscience/44_Steinhauser_Huebner_2009_Distinguishing_response_conflict_and_task_conflict_JEPHPP.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/04_Stroop与决策神经科学/44-SteinhauserHuebner2009-区分Stroop任务中的反应冲突与任务冲突_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>45</td><td>Monsell, S., Taylor, T. L., & Murphy, K. (2001). Naming the color of a word: Is it responses or task sets that compete? <em>Memory & Cognition</em>, 29(1), 137–151.</td><td class="status ok">✅ 已到位</td><td><a href="04_Stroop_Decision_Neuroscience/45_Monsell_Taylor_Murphy_2001_Naming_the_color_of_a_word.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/04_Stroop与决策神经科学/45-MonsellTaylorMurphy2001-命名词的颜色_竞争的是反应还是任务集_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+  </table>
+
+  <h2 id="arch">05. Transformer 架构</h2>
+  <table>
+    <tr><th>#</th><th>文献</th><th>状态</th><th>本地文件</th></tr>
+    <tr><td>29</td><td>Vaswani, A., et al. (2017). Attention is all you need. <em>NeurIPS</em>.</td><td class="status ok">✅ 已到位</td><td><a href="05_Transformer_Architecture/29_Vaswani_etal_2017_Attention_is_all_you_need.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/05_Transformer架构/29-Vaswani等2017-注意力就是你所需要的一切_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>30</td><td>Dao, T., Fu, D. Y., Ermon, S., Rudra, A., & Ré, C. (2022). FlashAttention: Fast and memory-efficient exact attention with IO-awareness. <em>NeurIPS</em>.</td><td class="status ok">✅ 已到位</td><td><a href="05_Transformer_Architecture/30_Dao_etal_2022_FlashAttention.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/05_Transformer架构/30-Dao等2022-FlashAttention具备IO感知的快速精确注意力_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>31</td><td>Shazeer, N. (2020). GLU variants improve transformer. arXiv:2002.05202.</td><td class="status ok">✅ 已到位</td><td><a href="05_Transformer_Architecture/31_Shazeer_2020_GLU_variants_improve_transformer.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/05_Transformer架构/31-Shazeer2020-GLU变体改进Transformer_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>32</td><td>Fedus, W., Zoph, B., & Shazeer, N. (2022). Switch Transformers: Scaling to trillion parameter models with simple and efficient sparsity. <em>JMLR</em>.</td><td class="status ok">✅ 已到位</td><td><a href="05_Transformer_Architecture/32_Fedus_Zoph_Shazeer_2021_Switch_transformers.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/05_Transformer架构/32-FedusZophShazeer2021-SwitchTransformers以简单高效稀疏性扩展到万亿参数模型_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>55</td><td>Chen, Z., et al. (2024). Expanding Performance Boundaries of Open-Source Multimodal Models with Model, Data, and Test-Time Scaling (InternVL 2.5 技术报告——七模型矩阵跨家族对照 InternVL2.5-8B 的架构出处：InternViT-300M + InternLM2.5-7B). <em>arXiv:2412.05271</em>.</td><td class="status ok">✅ 已到位（跨家族对照模型出处引用）</td><td><a href="05_Transformer_Architecture/55_Chen_etal_2024_InternVL2.5_Expanding_Performance_Boundaries.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/05_Transformer架构/55-Chen2024-InternVL2.5技术报告_摘要级翻译_中文翻译.md" target="_blank">译稿（摘要级）<span class="badge md">md</span></a></td></tr>
+  </table>
+
+  <h2 id="inverse">06. Inverse Scaling / 方法论</h2>
+  <table>
+    <tr><th>#</th><th>文献</th><th>状态</th><th>本地文件</th></tr>
+    <tr><td>33</td><td>Wei, J., Kim, N., Tay, Y., & Le, Q. V. (2023). Inverse scaling can become U-shaped. <em>EMNLP 2023</em>, pp. 15580–15591. arXiv:2211.02011. DOI: 10.18653/v1/2023.emnlp-main.963.</td><td class="status ok">✅ 已到位（EMNLP 2023 正式版）</td><td><a href="06_Inverse_Scaling_Methodology/33_Wei_etal_2022_Inverse_scaling_can_become_U_shaped_EMNLP2023.pdf" target="_blank">PDF (EMNLP)<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/06_逆缩放方法学/33-Wei2023-逆缩放可以变成U形缩放_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>34</td><td>McKenzie, I., et al. (2023). Inverse scaling prize: Second round winners. （AIMO/lesswrong 报告）</td><td class="status ok">✅ 已到位</td><td><a href="06_Inverse_Scaling_Methodology/34_McKenzie_2023_Inverse_scaling_prize_second_round_winners.html" target="_blank">HTML<span class="badge html">html</span></a> · <a href="../中文翻译稿/06_逆缩放方法学/34-McKenzie2023-逆缩放奖第二轮获奖任务_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>35</td><td>Deng, Y., Prasad, K., Fernandez, R., Smolensky, P., Chaudhary, V., & Shieber, S. (2023). Implicit chain-of-thought reasoning via knowledge distillation. arXiv:2311.01460（清单原标注 ICLR 2024 拒稿，现确认为仅 arXiv 预印本；本地 PDF 已重下并核验内容）.</td><td class="status ok">✅ 已到位（arXiv 预印本，会议标注已清除）</td><td><a href="06_Inverse_Scaling_Methodology/35_Deng_etal_2023_Implicit_chain_of_thought_reasoning_arXiv2311.01460.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/06_逆缩放方法学/35-Deng2023-通过知识蒸馏实现隐式思维链推理_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>36</td><td>Tsipidi, E., Kiegeland, S., Re, F. I., Xu, T., Giulianelli, M., Stanczak, K., & Cotterell, R. (2026). Probing for reading times. <em>ACL 2026 (Vol. 1: Long Papers)</em>, pp. 12618–12642. arXiv:2604.18712.</td><td class="status ok">✅ 已到位（ACL 2026 正式版）</td><td><a href="06_Inverse_Scaling_Methodology/36_Tsipidi_etal_2026_Probing_for_reading_times_ACL2026.pdf" target="_blank">PDF (ACL)<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/06_逆缩放方法学/36-Tsipidi2026-探针探测阅读时间_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>37</td><td>Kiegeland, S., et al. (2024). Reverse-engineering the reader. <em>EMNLP</em>, 9367–9389.</td><td class="status ok">✅ 已到位（EMNLP 正式版）</td><td><a href="06_Inverse_Scaling_Methodology/37_Kiegeland_etal_2024_Reverse_engineering_the_reader_EMNLP.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/06_逆缩放方法学/37-Kiegeland2024-逆向工程读者_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+  </table>
+
+  <h2 id="ef">07. 执行功能 / 工作记忆</h2>
+  <table>
+    <tr><th>#</th><th>文献</th><th>状态</th><th>本地文件</th></tr>
+    <tr><td>46</td><td>Miyake, A., Friedman, N. P., Emerson, M. J., Witzki, A. H., Howerter, A., & Wager, T. D. (2000). The unity and diversity of executive functions and their contributions to complex "frontal lobe" tasks: A latent variable analysis. <em>Cognitive Psychology</em>, 41(1), 49–100.</td><td class="status ok">✅ 已到位</td><td><a href="07_Executive_Function_WM/46_Miyake_etal_2000_Unity_and_diversity_of_executive_functions.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/07_执行功能与工作记忆/46-Miyake2000-执行功能的统一性与多样性_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>47</td><td>Friedman, N. P., & Miyake, A. (2004). The relations among inhibition and interference control functions: A latent-variable analysis. <em>JEP: General</em>, 133(1), 101–135.</td><td class="status ok">✅ 已到位</td><td><a href="07_Executive_Function_WM/47_Friedman_Miyake_2004_Inhibition_interference_control_latent_variable.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/07_执行功能与工作记忆/47-FriedmanMiyake2004-抑制与干扰控制功能之间的关系_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>48</td><td>Miyake, A., & Friedman, N. P. (2012). The nature and organization of individual differences in executive functions: Four general conclusions. <em>Current Directions in Psychological Science</em>, 21(1), 8–14.</td><td class="status ok">✅ 已到位（green OA）</td><td><a href="07_Executive_Function_WM/48_Miyake_Friedman_2012_Nature_and_organization_of_individual_differences_EF.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/07_执行功能与工作记忆/48-MiyakeFriedman2012-执行功能个体差异的本质与组织_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>49</td><td>Cowan, N. (2001). The magical number 4 in short-term memory. <em>Behavioral and Brain Sciences</em>.</td><td class="status ok">✅ 已到位</td><td><a href="07_Executive_Function_WM/49_Cowan_2001_Magical_number_4_in_short_term_memory.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/07_执行功能与工作记忆/49-Cowan2001-短时记忆中的神奇数字4_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>50</td><td>Owen, A. M., et al. (2005). N-back working memory paradigm: A meta-analysis. <em>Human Brain Mapping</em>.</td><td class="status ok">✅ 已到位</td><td><a href="07_Executive_Function_WM/50_Owen_etal_2005_N_back_working_memory_paradigm_meta_analysis.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/07_执行功能与工作记忆/50-Owen2005-N-back工作记忆范式元分析_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+<tr><td>58</td><td>Halford, G. S., Maybery, M. T., &amp; Bain, J. D. (1988). Set-size effects in primary memory: An age-related capacity limitation? <em>Memory &amp; Cognition</em>, 16(5), 480–487.</td><td class="status ok">✅ 已到位（Springer 免费档案）</td><td><a href="07_Executive_Function_WM/58_Halford_Maybery_Bain_1988_Set_size_effects_in_primary_memory.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/07_执行功能与工作记忆/58-HalfordMayberyBain1988-初级记忆中的组大小效应_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+<tr><td>59</td><td>Chatham, C. H., Herd, S. A., Brant, A. M., Hazy, T. E., Miyake, A., O'Reilly, R. C., &amp; Friedman, N. P. (2011). From an executive network to executive control: A computational model of the n-back task. <em>Journal of Cognitive Neuroscience</em>, 23(11), 3598–3619.</td><td class="status ok">✅ 已到位（出版版 PDF + 全文译）</td><td><a href="07_Executive_Function_WM/59_Chatham_etal_2011_Executive_network_to_executive_control_nback.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/07_执行功能与工作记忆/59-Chatham2011-从执行网络到执行控制_N-back任务的计算模型_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>60</td><td>Lindsen, J. P., &amp; de Jong, R. (2010). Distinguishing between the partial-mapping preparation hypothesis and the failure-to-engage hypothesis of residual switch costs. <em>JEP: HPP</em>, 36(5), 1207–1226.</td><td class="status ok">✅ 已到位（出版版 PDF + 全文译）：替代 de Jong (2000) 书章</td><td><a href="07_Executive_Function_WM/60_Lindsen_deJong_2010_Partial_mapping_vs_failure_to_engage_residual_switch_costs.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/07_执行功能与工作记忆/60-LindsenDeJong2010-区分部分映射准备假设与未能投入假设_残余切换代价_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+  </table>
+
+  <h2 id="switch">08. 任务集切换</h2>
+  <table>
+    <tr><th>#</th><th>文献</th><th>状态</th><th>本地文件</th></tr>
+    <tr><td>51</td><td>Rogers, R. D., & Monsell, S. (1995). Costs of a predictable switch between simple cognitive tasks. <em>JEP: General</em>.</td><td class="status ok">✅ 已到位</td><td><a href="08_Task_Switching/51_Rogers_Monsell_1995_Costs_of_predictable_switch.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/08_任务切换/51-RogersMonsell1995-简单认知任务间可预测切换的代价_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>52</td><td>Monsell, S. (2003). Task switching. <em>TICS</em>.</td><td class="status ok">✅ 已到位</td><td><a href="08_Task_Switching/52_Monsell_2003_Task_switching.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/08_任务切换/52-Monsell2003-任务切换_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>53</td><td>Gupta, A., Zhang, J., Wu, Y., et al. (2024). Task interference and generalization in large language models. <em>EMNLP 2024</em>, pp. 14633–14652. arXiv:2402.18216.</td><td class="status ok">✅ 已到位（EMNLP 正式版）</td><td><a href="08_Task_Switching/53_Gupta_etal_2024_LLM_Task_Interference_EMNLP2024.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/08_任务切换/53-Gupta2024-LLM任务干扰_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>—</td><td>Logan, G. D. (1988). Toward an instance theory of automatization. <em>Psychological Review</em>, 95(4), 492–527.</td><td class="status ok">✅ 已到位（清单标注待补）</td><td><a href="08_Task_Switching/Logan_1988_Toward_instance_theory_of_automatization.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/08_任务切换/Logan1988-走向自动化的实例理论_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+    <tr><td>—</td><td>Waszak, F., Hommel, B., & Allport, A. (2003). Task-switching and long-term priming: Role of episodic stimulus-task bindings in task-shift costs. <em>Cognitive Psychology</em>, 46(4), 361–413. DOI: 10.1016/S0010-0285(02)00520-0.</td><td class="status ok">✅ 已到位（清单标注待补）</td><td><a href="08_Task_Switching/Waszak_Hommel_Allport_2003_Task_switching_long_term_priming_CognitivePsychology.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/08_任务切换/Waszak2003-任务切换与长时启动_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td></tr>
+  </table>
+
+  <h2 id="inconsistencies">09. 近似但不同文献（主题相近，但非清单条目）</h2>
+  <div class="section-desc">随着本轮补下，#40 与 #41 的正确版本均已找到，本区不再有需要特别标注的“近似但不同”条目。以下两个文件仍保留在原目录中，仅作历史参考。</div>
+  <table>
+    <tr><th>清单 #</th><th>你以为的文献</th><th>本地实际文件</th><th>说明</th></tr>
+    <tr><td>40</td><td>Kornblum, Hasbroucq & Osman (1990). Dimensional overlap. <em>Psychological Review</em>.</td><td><a href="09_Inconsistencies_近似但不同文献/Kornblum_1992_Dimensional_overlap_relevance_chapter_相似但非清单_Kornblum1990.pdf" target="_blank">Kornblum 1992 章节 PDF<span class="badge pdf">pdf</span></a></td><td>已被 <a href="04_Stroop_Decision_Neuroscience/40_Kornblum_Hasbroucq_Osman_1990_Dimensional_overlap_PsychReview.pdf">#40 正式 PDF</a> 替代。</td></tr>
+    <tr><td>41</td><td>Botvinick, M., Braver, T., Barch, D., Carter, C., & Cohen, J. (2001). Conflict monitoring and cognitive control. <em>Psychological Review</em>.</td><td><a href="09_Inconsistencies_近似但不同文献/Yeung_Conflict_monitoring_chapter_相似但非清单_Botvinick2001.pdf" target="_blank">Yeung Conflict monitoring 章节 PDF<span class="badge pdf">pdf</span></a></td><td>已被 <a href="04_Stroop_Decision_Neuroscience/41_Botvinick_etal_2001_Conflict_monitoring_and_cognitive_control.pdf">#41 正式 PDF</a> 替代。</td></tr>
+  </table>
+
+  <h2 id="extra">10. 非清单但相关文献</h2>
+  <table>
+    <tr><th>本地文件</th><th>说明</th></tr>
+    <tr><td><a href="10_Not_In_List_相关但非清单/Diamond_2013_Executive_functions_非清单.pdf" target="_blank">Diamond (2013). Executive functions<span class="badge pdf">pdf</span></a></td><td>Annual Review of Psychology，与清单中 Miyake & Friedman 系列主题相近，但不是同一篇。</td></tr>
+    <tr><td><a href="10_Not_In_List_相关但非清单/Baddeley_1992_Working_memory_非清单.pdf" target="_blank">Baddeley (1992). Working memory<span class="badge pdf">pdf</span></a></td><td>Science 经典短文，非清单条目。</td></tr>
+    <tr><td><a href="10_Not_In_List_相关但非清单/Stroop_1935_Effects_of_noise_letters_非清单.pdf" target="_blank">Stroop (1935). Effects of noise letters...<span class="badge pdf">pdf</span></a></td><td>Stroop 效应原始实验论文，清单中 MacLeod 1991 综述才是正式引用。</td></tr>
+  </table>
+
+  <h2 id="newpapers">11. 2026-11-28 增补六篇（增1–增6：语言—思维 × 任务规则）</h2>
+  <div class="section-desc">理论增补「语言结构与答案空间」引入的 6 篇新引用，均为正式期刊/会议论文，均已扉页核验并取得 PDF 与全文中文译稿。按用户口径<b>不占译稿编号</b>（#1–#60 之外，编为增1–增6）；bib 已入库 6 条。与三项实验的关联详见 <a href="../文献与三实验关联_图解版.html#newpapers" target="_blank">图解版⑦⁺</a>。</div>
+  <table>
+    <tr><th>编号</th><th>文献</th><th>状态</th><th>本地文件</th><th>论文用途</th></tr>
+    <tr><td>增1</td><td>Miller, G. A. (1995). WordNet: A Lexical Database for English. <em>CACM</em>, 38(11), 39–41.</td><td class="status ok">✅ 已到位（PDF + 全文译稿）</td><td><a href="11_Language_and_Thought_语言与思维/Miller_1995_WordNet_A_Lexical_Database_for_English_CACM.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/11_语言与思维/增1-Miller1995-WordNet英语词汇数据库_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td><td>WordNet 原始文献；e1 引言段 A 思想史源头</td></tr>
+    <tr><td>增2</td><td>Deng, J., et al. (2009). ImageNet: A Large-Scale Hierarchical Image Database. <em>CVPR 2009</em>, 248–255.</td><td class="status ok">✅ 已到位（PDF + 全文译稿）</td><td><a href="11_Language_and_Thought_语言与思维/Deng_etal_2009_ImageNet_CVPR2009.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/11_语言与思维/增2-Deng2009-ImageNet大规模层级图像数据库_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td><td>借 WordNet synset 构建视觉类别；e1 计算机视觉史对照</td></tr>
+    <tr><td>增3</td><td>Gleitman, L., & Papafragou, A. (2013). Relations Between Language and Thought. In <em>Oxford Handbook of Cognitive Psychology</em>, ch.32, 504–524.</td><td class="status ok">✅ 已到位（PDF + 全文译稿）</td><td><a href="11_Language_and_Thought_语言与思维/Gleitman_Papafragou_2013_Relations_between_language_and_thought_OxfordHandbook.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/11_语言与思维/增3-GleitmanPapafragou2013-语言与思维的关系_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td><td>语言有在线加工效应但不改概念表征；e2 §6.6 理论背书</td></tr>
+    <tr><td>增4</td><td>Winawer, J., et al. (2007). Russian blues reveal effects of language on color discrimination. <em>PNAS</em>, 104(19), 7780–7785.</td><td class="status ok">✅ 已到位（PDF + 全文译稿）</td><td><a href="11_Language_and_Thought_语言与思维/Winawer_etal_2007_Russian_blues_PNAS.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/11_语言与思维/增4-Winawer2007-俄语蓝词揭示语言对颜色辨别的影响_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td><td>类别优势被言语双任务消除；e2 §6.6 收敛证据</td></tr>
+    <tr><td>增5</td><td>Dreisbach, G. (2012). Mechanisms of Cognitive Control: The Functional Role of Task Rules. <em>Current Directions in Psychological Science</em>, 21(4), 227–231.</td><td class="status ok">✅ 已到位（PDF + 全文译稿）</td><td><a href="08_Task_Switching/Dreisbach_2012_Mechanisms_of_cognitive_control_functional_role_of_task_rules_CDPS.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/08_任务切换/增5-Dreisbach2012-认知控制机制任务规则的功能角色_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td><td>任务屏蔽概念出处；e2 任务规则对话之一</td></tr>
+    <tr><td>增6</td><td>Dreisbach, G., Goschke, T., & Haider, H. (2007). The role of task rules and stimulus–response mappings in the task switching paradigm. <em>Psychological Research</em>, 71(4), 383–392.</td><td class="status ok">✅ 已到位（PDF + 全文译稿）</td><td><a href="08_Task_Switching/Dreisbach_Goschke_Haider_2007_Role_of_task_rules_and_SR_mappings_PsychRes.pdf" target="_blank">PDF<span class="badge pdf">pdf</span></a> · <a href="../中文翻译稿/08_任务切换/增6-DreisbachGoschkeHaider2007-任务规则与S-R映射在任务切换范式中的作用_中文翻译.md" target="_blank">译稿<span class="badge md">md</span></a></td><td>抽象任务规则 vs 逐条 S-R 绑定；e2 任务规则对话之二</td></tr>
+  </table>
+
+  <h2 id="arxiv-check">附录 A：arXiv 条目正式版核查</h2>
+  <div class="section-desc">清单中共有 13 条原标注为 arXiv 预印本的文献。本附录汇总它们的正式出版状态核查结果（OpenAlex + Semantic Scholar + ACL Anthology + WebSearch 综合）。</div>
+  <table>
+    <thead><tr><th>#</th><th>arXiv ID</th><th>文献</th><th>核查结论</th><th>本地版本</th></tr></thead>
+    <tbody>
+      <tr><td>10</td><td>2303.13988</td><td>Hagendorff et al. (2023). Machine psychology.</td><td>无正式版（arXiv v6，2024-08-08 为最新）。OpenAlex/Synapse Social 类型 preprint。Hagendorff 等亦同时挂出 NeurIPS 2024 Workshop poster。</td><td>arXiv v6</td></tr>
+      <tr><td>13</td><td>2305.03731（清单原写 2303.12712 是错的）</td><td>Gong et al. (2024). Working memory capacity of ChatGPT.</td><td>✅ <strong>AAAI-24 正式版</strong>，vol 38(9) pp. 10048–10056，DOI 10.1609/aaai.v38i9.28868。</td><td>已替换为 AAAI 相机版 + 保留 arXiv 备份</td></tr>
+      <tr><td>14</td><td>2409.10715</td><td>Gong & Zhang (2024). Self-attention limits WM capacity.</td><td>NeurIPS 2024 Workshop on Behavioral ML 即最终形态，<strong>无期刊/会议正刊</strong>。</td><td>arXiv v2（workshop）</td></tr>
+      <tr><td>16</td><td>2510.24804</td><td>Hu (2025). Conflict adaptation in VLMs.</td><td>Xiaoyang Hu 独作；NeurIPS 2025 Workshop on Interpreting Cognition（2026-10-10 毕业论文工作区核验），无正刊。</td><td>arXiv</td></tr>
+      <tr><td>17</td><td>2505.18969</td><td>Wang et al. (2026). Increasing computation resolves conflicts in VLMs.</td><td>无正式版（仅 arXiv.org）。<strong>注意 v1/v2 是不同版本</strong>：v1（2025-05-25）题 <em>Machine Psychophysics</em>、Dezhi Luo 一作、108 模型；v2（2026-02-27）改题、Bingyang Wang 一作、47 模型深测——同一预印本，勿作两条引用（2026-10-10 经 arXiv 原页核验）。</td><td>arXiv（本地译稿对应 v2）</td></tr>
+      <tr><td>56</td><td>—（OpenReview crjpuxuvs6）</td><td>Teker et al. (2026). What is the Color of RED?</td><td>无 arXiv 号；ICLR 2026 双盲在审，OpenReview 持续放行后可能改版/录用——引用以 forum id 为准，录用信息以 OpenReview 页面更新为准（2026-10-10 核验：Cloudflare 拦截程序下载，PDF 由用户手动下载入库）。</td><td>OpenReview（在审）</td></tr>
+      <tr><td>19</td><td>2608.11510</td><td>Hu et al. (2026). Conflict and congruency effects in LLMs.</td><td>无正式版（仅 arXiv.org）。⚠️ 毕业论文侧曾记「实为 Weigard 一作、Hu 第 7 作者」——<strong>该订正有误</strong>：PDF 扉页 Xiaoyang Hu 第一作者、Weigard 第六（2026-10-10 经 PDF 原文核验）。与 #16（Hu 2025《VLM 冲突适应》，arXiv:2510.24804）为不同文献。</td><td>arXiv</td></tr>
+      <tr><td>18</td><td>2206.02608</td><td>Kaushal & Mahowald (2022). What do tokens know about their characters.</td><td>✅ <strong>NAACL 2022 正式版</strong>，pp. 2487–2507，DOI 10.18653/v1/2022.naacl-main.179。</td><td>已替换为 NAACL 相机版</td></tr>
+      <tr><td>20</td><td>2606.09843</td><td>Hou et al. (2026). CogArena.</td><td>无正式版（仅 arXiv，2026 年新刊）。</td><td>arXiv</td></tr>
+      <tr><td>25</td><td>(arXiv preprint)</td><td>Pimentel et al. (2023). On the effect of anticipation on reading times.</td><td>✅ <strong>TACL 2023 正式版</strong>，11:1624–1642，DOI 10.1162/tacl_a_00603（ACL Anthology 暂未收录 PDF；MIT Press 仅对订阅开放）。</td><td>本地为 arXiv 预印本（内容已与正式版一致）</td></tr>
+      <tr><td>31</td><td>2002.05202</td><td>Shazeer (2020). GLU variants improve transformer.</td><td>无正式版（仅 arXiv 个人通讯）。</td><td>arXiv v1</td></tr>
+      <tr><td>33</td><td>2211.02011</td><td>Wei et al. (2023). Inverse scaling can become U-shaped.</td><td>✅ <strong>EMNLP 2023 正式版</strong>，pp. 15580–15591，DOI 10.18653/v1/2023.emnlp-main.963。</td><td>已替换为 EMNLP 相机版</td></tr>
+      <tr><td>35</td><td>2311.01460</td><td>Deng et al. (2023). Implicit CoT reasoning via KD.</td><td>仅 arXiv 预印本（ADS/journal-ref 为空）。清单原标 ICLR 2024 拒稿<strong>不准确</strong>——实际从未提交/接收 ICLR。</td><td>arXiv v1（已重下，原 PDF 是误置的物理论文）</td></tr>
+      <tr><td>36</td><td>2604.18712</td><td>Tsipidi et al. (2026). Probing for reading times.</td><td>✅ <strong>ACL 2026 正式版</strong>（Vol. 1: Long Papers），pp. 12618–12642，DBLP key conf/acl/TsipidiKRXGSC26。</td><td>已替换为 ACL 相机版</td></tr>
+      <tr><td>53</td><td>2402.18216</td><td>Gupta et al. (2024). Task interference and generalization in LLMs.</td><td>✅ <strong>EMNLP 2024 正式版</strong>，pp. 14633–14652。</td><td>EMNLP 相机版（无变化）</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="missing">附录：缺失清单</h2>
+  <div class="missing-box" style="background:#f0fdf4; border-color:#bbf7d0; color:#166534;">
+    <strong>当前缺失清单已清空。</strong> 所有 52 篇清单文献与 2 条附录待补条目均已在本地定位可打开。
+  </div>
+
+  <p class="note" style="margin-top:24px;">提示：点击 PDF/HTML/Markdown 链接可直接在浏览器中打开对应文件。原 myWork 中的 PDF 未被移动，本页面所有文件均为副本。</p>
+  <p class="note" style="margin-top:8px;">编号说明：主表 #1–53 为「52 篇清单 + 2 条附录（Logan/Waszak）」的连续编号；54 为收官时的总条数占位（刻意跳过，非漏行），增补文献自 #55 起编（#55 InternVL 2.5、#56 Teker、#57 Hu et al.、#58 Halford、#59 Chatham、#60 Lindsen &amp; de Jong）。另：2026-11-28 增补六篇按用户口径<b>不占译稿编号</b>，编为增1–增6（见 §11）；bib 共 67 条。</p>
+</body>
+</html>
