@@ -2,7 +2,7 @@
 
 > 52 篇文献清单（+ 附录 2 条）译稿的分类归档。原文 PDF 与清单见 `../paper/`，交互式索引见 `../paper/index.html`。
 > Handbook 全部 33 章译文另存于 `../HandbookofCognitiveControl/`（其中 #1–6 属于本清单）。
-> 最后更新：2026-11-29（增补六篇全文译稿入库：增1 Miller 1995 WordNet、增2 Deng 2009 ImageNet、增3 Gleitman & Papafragou 2013 语言与思维、增4 Winawer 2007 Russian blues、增5 Dreisbach 2012 任务规则功能角色、增6 Dreisbach et al. 2007 规则 vs S-R——均不占译稿编号，bib 增 6 条至 67 条）。此前 2026-10-11：#58/#59/#60 三篇全文译；2026-10-10：54/54 收官 + #55/#56/#57 三件增补
+> 最后更新：2026-12-10（增补增7 Verhaeghen & De Meersman 1998 老化与 Stroop 效应元分析全文译稿，非清单方法论参照，bib 增至 68 条）。此前 2026-11-29（增补六篇全文译稿入库：增1 Miller 1995 WordNet、增2 Deng 2009 ImageNet、增3 Gleitman & Papafragou 2013 语言与思维、增4 Winawer 2007 Russian blues、增5 Dreisbach 2012 任务规则功能角色、增6 Dreisbach et al. 2007 规则 vs S-R——均不占译稿编号，bib 增 6 条至 67 条）。此前 2026-10-11：#58/#59/#60 三篇全文译；2026-10-10：54/54 收官 + #55/#56/#57 三件增补
 
 ## 分类目录与翻译进度
 
@@ -17,6 +17,7 @@
 | `07_执行功能与工作记忆` | 07_Executive_Function_WM | 46–50、58–60 | **8/8 ✅** | 2026-09-16 收官：#46 Miyake 2000（三因素奠基）、#47 Friedman & Miyake 2004（抑制三分）、#48 Miyake & Friedman 2012（unity/diversity 框架）、#49 Cowan 2001（神奇数字 4，BBS 三段合订）、#50 Owen et al. 2005（N-back 元分析，e3 直接相关）。**2026-10-11 增补**：#58 Halford et al. 1988（PI 容量依据）、#59 Chatham et al. 2011（PBWM N-back 计算模型）、#60 Lindsen & de Jong 2010（残余切换代价 FTE/PMP，**替代** de Jong 2000 书章） |
 | `08_任务切换` | 08_Task_Switching | 51–53 + Logan 1988 + Waszak 2003 + 增5/增6 | **5/5 ✅ +2 增补** | 2026-09-16 收官：#51 Rogers & Monsell 1995、#52 Monsell 2003、#53 Gupta et al. 2024、Logan 1988、Waszak et al. 2003。2026-11-29 增补增5 Dreisbach 2012（任务屏蔽）、增6 Dreisbach et al. 2007（规则 vs S-R），均全文译、不占译稿编号 |
 | `11_语言与思维` | 11_Language_and_Thought_语言与思维 | 增1–增4 | **4 篇增补 ✅** | 2026-11-29 增补：增1 Miller 1995 WordNet、增2 Deng 2009 ImageNet、增3 Gleitman & Papafragou 2013、增4 Winawer 2007 Russian blues，均全文译、不占译稿编号 |
+| `04_Stroop与决策神经科学` | 04_Stroop_Decision_Neuroscience | 增7 | **+1 增补 ✅** | 2026-12-10 增补增7 Verhaeghen & De Meersman 1998（老化与 Stroop 效应元分析，20 项研究），全文译、非清单方法论参照（e1 干扰效应测量效度） |
 
 **总计：已译 54/54 篇＋增补 6 件（#55–#60）——按图解版总表口径共 61 件译稿条目（差异来源：图解版把附1/附2 两条补全文献单列成行）。🎉 全清单收官（2026-09-16）：#39、#41 已用 Vision OCR 解除阻塞并译毕。2026-10-10 依论文引用总清单体检增补：#55 InternVL 2.5（摘要级）、#56 Teker et al.（VLM Stroop 全链条）、#57 Hu et al.（in-weight/in-context 竞争）——后两篇为 2026-10-06 体检识别的必引项；2026-10-11 收官盘点正文次要引用缺口入库：#58 Halford 1988、#59 Chatham 2011、#60 Lindsen & de Jong 2010。2026-11-29 增补六篇语言—思维 × 任务规则文献（增1–增6，全文译，按用户口径不占译稿编号），bib 增至 67 条。**
 
