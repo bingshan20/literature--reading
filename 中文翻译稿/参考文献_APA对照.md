@@ -1,6 +1,6 @@
 # 参考文献库 · APA 7 对照表
 
-> **生成**：2026-10-10 · 配套 BibTeX 库：`../学位论文参考文献.bib`（68 条，可直接导入 Zotero / LaTeX；2026-12-10 增7 后由 67 条增至 68 条）
+> **生成**：2026-10-10 · 配套 BibTeX 库：`../学位论文参考文献.bib`（**81 条**，可直接导入 Zotero / LaTeX；2026-12-10 增7 后 68 条；2026-12-14 三实验配比/源头 13 篇入库后增至 81 条）
 > **核验口径**：各条目书目信息来自 `paper/index.html`（项目内已核验版本）；标注 ⚑ 的字段（卷期页）为标准书目补全，**投稿前建议用 DOI/出版方页面做最终核对**；标注 ✓ 的为今日 API 核验（Crossref / Semantic Scholar）。
 > **用法**：正文引用用「清单 #」定位 → 查本表拿 APA 格式；LaTeX 用 BibTeX key 列。
 
@@ -137,10 +137,30 @@
 > 正式期刊论文（*Psychology and Aging*，APA 旗舰刊），引用状态归「正式版可用」；按非清单文献处理，不占译稿编号。
 ---
 
+## 13. 2026-12-14 三实验配比/源头与 LLM/VLM 全译入库（13 篇；bib 13 条）
+
+| # | BibTeX key | APA 7 | 备注 |
+|---|---|---|---|
+| 配比1 | `ni2024computational` | Ni, L., & Ma, W. J. (2024). A computational approach to the N-back task. *Scientific Reports, 14*, 30211. | DOI: 10.1038/s41598-024-80537-5；e3 **1/3 配比第一手依据** |
+| 配比2 | `kane2007working` | Kane, M. J., Conway, A. R. A., Miura, T. K., & Colflesh, G. J. H. (2007). Working memory, attention control, and the N-back task: A question of construct validity. *Journal of Experimental Psychology: Learning, Memory, and Cognition, 33*(3), 615–622. | DOI: 10.1037/0278-7393.33.3.615；n-back 构念效度 |
+| 配比3 | `xu2024updating` | 许莎, 锁倩倩, 何晓丽, & 姚昭. (2024). 工作记忆刷新对负性情绪调节的影响及其迁移效应. *心理科学, 47*(6), 1363–1372. | DOI: 10.16719/j.cnki.1671-6981.20240608；**50/50 配比明文出处** |
+| 配比4 | `kirchner1958age` | Kirchner, W. K. (1958). Age differences in short-term retention of rapidly changing information. *Journal of Experimental Psychology, 55*(4), 352–358. | DOI: 10.1037/h0043688；N-back 范式源头 |
+| 切换1 | `grant1948behavior` | Grant, D. A., & Berg, E. A. (1948). A behavioral analysis of degree of reinforcement and ease of shifting to new responses in a Weigl-type card-sorting problem. *Journal of Experimental Psychology, 38*(4), 404–411. | DOI: 10.1037/h0055831；WCST 奠基 |
+| 切换2 | `arrington2004cost` | Arrington, C. M., & Logan, G. D. (2004). The cost of a voluntary task switch. *Psychological Science, 15*(9), 610–615. | DOI: 10.1111/j.0956-7976.2004.00719.x |
+| 切换3 | `meiran1996reconfiguration` | Meiran, N. (1996). Reconfiguration of processing mode prior to task performance. *Journal of Experimental Psychology: Learning, Memory, and Cognition, 22*(6), 1423–1442. | DOI: 10.1037/0278-7393.22.6.1423；CTI 范式源头 |
+| 切换4 | `davidson2006development` | Davidson, M. C., Amso, D., Anderson, L. C., & Diamond, A. (2006). Development of cognitive control and executive functions from 4 to 13 years. *Neuropsychologia, 44*(11), 2037–2078. | DOI: 10.1016/j.neuropsychologia.2006.02.006 |
+| VLM1 | `luo2025machine` | Luo, D., Wang, M., Wang, B., Zhao, T., Li, Y., & Deng, H. (2025). Machine psychophysics: Cognitive control in vision-language models. *arXiv preprint arXiv:2505.18969*. | 真正的 Machine Psychophysics 全文；e1 VLM 冲突实证 |
+| VLM2 | `hao2025visual` | Hao, G., Alexandre, F., & Yu, S. (2025). Visual large language models exhibit human-level cognitive flexibility in the Wisconsin card sorting test. *arXiv preprint arXiv:2505.22112*. | VLLM WCST |
+| VLM3 | `kawarada2026multimodal` | Kawarada, M., Ishigaki, T., & Takamura, H. (2026). Multimodal task interference: A benchmark and analysis of history-target mismatch in multimodal LLMs. In *Proceedings of LREC 2026* (pp. 9282–9290). | 会议最终版；多模态切换代价 |
+| 方法1 | `li2023estimating` | Li, Y. (2023). Estimating contamination via perplexity: Quantifying memorisation in language model evaluation. *arXiv preprint arXiv:2309.10677*. | 污染审计方法学 |
+| 配比5 | `levens2010updating` | Levens, S. M., & Gotlib, I. H. (2010). Updating positive and negative stimuli in working memory in depression. *Journal of Experimental Psychology: General, 139*(4), 654–664. | DOI: 10.1037/a0020283；**非 50/50 出处** |
+
+> 正式期刊版：配比1–4、切换1–4、配比5（9 条，含中文期刊《心理科学》）；会议最终版：VLM3（1 条）；仅 arXiv/预印本：VLM1、VLM2、方法1（3 条，引用时标 arXiv 编号）。
+
 ## 引用状态速查
 
-- **正式版可用**：#8、#9、#13、#18、#21–26、#27–28、#38–48、#50–53、附1、附2、附3、附4、附5、#7、增1–增6、增7（共 50 条）
-- **仅 arXiv / 预印本**（引用时标 arXiv 编号）：#10、#14、#16、#17、#20、#31、#35、#55（共 8 条）
-- **会议最终版**：#11、#12、#15、#19、#29、#30、#33、#36、#37（共 9 条）
+- **正式版可用**：#8、#9、#13、#18、#21–26、#27–28、#38–48、#50–53、附1–附5、#7、增1–增7、2026-12-14 配比1–4/切换1–4/配比5（共 60 条）
+- **仅 arXiv / 预印本**（引用时标 arXiv 编号）：#10、#14、#16、#17、#20、#31、#35、#55、VLM1、VLM2、方法1（共 11 条）
+- **会议最终版**：#11、#12、#15、#19、#29、#30、#33、#36、#37、VLM3（共 10 条）
 - **网络报告**：#34
 - **⚑ 待终核 6 条**：#8、#32、#49、#50、#51、#52（卷期页从标准书目补全，投稿前用 DOI 或出版社页面核对一遍）
