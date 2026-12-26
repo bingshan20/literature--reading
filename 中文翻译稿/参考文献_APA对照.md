@@ -1,6 +1,6 @@
 # 参考文献库 · APA 7 对照表
 
-> **生成**：2026-10-10 · 配套 BibTeX 库：`../学位论文参考文献.bib`（**81 条**，可直接导入 Zotero / LaTeX；2026-12-10 增7 后 68 条；2026-12-14 三实验配比/源头 13 篇入库后增至 81 条）
+> **生成**：2026-10-10 · 配套 BibTeX 库：`../学位论文参考文献.bib`（**87 条**，可直接导入 Zotero / LaTeX；2026-12-10 增7 后 68 条；2026-12-14 增至 81 条；2026-12-15 层级切换 4 篇入库后 85 条，同日串篇条目更正为英文版 wu2022bbr；2026-12-16 人类对照 #78 Hinss 2023 后 86 条；2026-12-17 N-back 机制篇 #79 Jaeggi 2010 后 87 条）
 > **核验口径**：各条目书目信息来自 `paper/index.html`（项目内已核验版本）；标注 ⚑ 的字段（卷期页）为标准书目补全，**投稿前建议用 DOI/出版方页面做最终核对**；标注 ✓ 的为今日 API 核验（Crossref / Semantic Scholar）。
 > **用法**：正文引用用「清单 #」定位 → 查本表拿 APA 格式；LaTeX 用 BibTeX key 列。
 
@@ -157,10 +157,93 @@
 
 > 正式期刊版：配比1–4、切换1–4、配比5（9 条，含中文期刊《心理科学》）；会议最终版：VLM3（1 条）；仅 arXiv/预印本：VLM1、VLM2、方法1（3 条，引用时标 arXiv 编号）。
 
+
+## 14. 2026-12-15 "层级复杂度切换" 4 篇（bib 4 条：中英姊妹篇只登英文版 wu2022bbr）
+
+| # | BibTeX key | APA 7 | 备注 |
+|---|---|---|---|
+| 切换5 | `wu2022bbr` | Wu, J., Chen, Y., Li, Z., & Li, F. (2022). Cognitive control is modulated by hierarchical complexity of task switching: An event-related potential study. *Behavioural Brain Research, 434*, 114025. | DOI: 10.1016/j.bbr.2022.114025；PMID 35901957；英文版（4 作者、卷 434）；中英姊妹篇只登此条；全文 PDF #77（未译） |
+| 切换6 | `radovic2025aging` | Radović, T., Kübler, S., Mikolajczyk, R., Kluttig, A., Maydych, V., & Schubert, T. (2025). Cognitive flexibility in aging: The impact of age range and task difficulty on local switch costs in task switching. *Frontiers in Aging Neuroscience, 17*, 1619441. | DOI: 10.3389/fnagi.2025.1619441；OA |
+| 切换7 | `kiesel2010control` | Kiesel, A., Wendt, M., Jost, K., Steinhauser, M., Falkenstein, M., Philipp, A. M., & Koch, I. (2010). Control and interference in task switching—A review. *Psychological Bulletin, 136*(5), 849–874. | DOI: 10.1037/a0019842；任务切换权威综述 |
+| 切换8 | `cao2017neural` | 曹园, 周曙, & 王优. (2017). 认知灵活性的神经动力学：事件相关电位时空模式分析. *南方医科大学学报, 37*(6), 755–760. | DOI: 10.3969/j.issn.1673-4254.2017.06.07；PMID 28669948 / PMCID PMC6744156；中文原文 |
+
+> 正式期刊版：切换5–8（4 条，含中文期刊《南方医科大学学报》）。
+
+## 15. 2026-12-16 人类对照锚点（bib 1 条）
+
+| 切换9 | `hinss2023double` | Hinss, M. F., Brock, A. M., & Roy, R. N. (2023). The double task-switching protocol: An investigation into the effects of similarity and conflict on cognitive flexibility in the context of mental fatigue. *PLOS ONE, 18*(2), e0279021. | DOI: 10.1371/journal.pone.0279021；**注册报告方案（无结果段）**；e2 人类对照锚点（数字任务对与 1–9 去 5 同 e2）；全文译稿 #78 |
+
+## 16. 2026-12-17 N-back 机制篇（bib 1 条）
+
+| 编号 | key | APA 7 | 备注 |
+|---|---|---|---|
+| 79 | `jaeggi2010nbackmatrix` | Jaeggi, S. M., Studer-Luethi, B., Buschkuehl, M., Su, Y.-F., Jonides, J., & Perrig, W. J. (2010). The relationship between n-back performance and matrix reasoning — Implications for training and transfer. *Intelligence, 38*(6), 625–635. | DOI: 10.1016/j.intell.2010.09.001；e3 ● 核心（n-back↔Gf 强相关、n-back↔WMC 弱相关、近迁移无 OSPAN 迁移）；e2 ◐；Elsevier 闭源→作者自存档；全文译稿 #79；与姊妹篇 `jaeggi2010concurrent`（Memory 18(4)，闭源未入库）区分 |
+>
+> **2026-12-15 拆订说明**：原 `wu2022hierarchical` 条目把中文版标题＋5 作者与英文版 DOI＋错卷号 419 串成一条；经 Crossref + PubMed 双源核实，该 DOI 即英文版 Wu, Chen, Li & Li (2022) BBR 434:114025（PMID 35901957），中文姊妹篇为《心理学报》54(10):1167–1180（DOI 10.3724/SP.J.1041.2022.01167）。按用户口径同一姊妹篇只入 bib 一条、以英文版为准（key `wu2022bbr`），中文版不入 bib；错卷 419 已废。
+
+## 17. 2026-12-18 新下载首批（#80–#83；按用户要求不写 bib）
+
+| # | BibTeX key | APA 7 | 备注 |
+|---|---|---|---|
+| 80 | —（未入 bib） | Shiffrin, R., & Mitchell, M. (2023). Probing the psychology of AI models. *Proceedings of the National Academy of Sciences, 120*(10), e2300963120. | DOI: 10.1073/pnas.2300963120；Commentary；#08 配套评论 |
+| 81 | —（未入 bib） | Ivanova, A. A. (2025). How to evaluate the cognitive abilities of LLMs. *Nature Human Behaviour, 9*(2), 230–233. | DOI: 10.1038/s41562-024-02096-z；本地为 2024-10-30 预印本 |
+| 82 | —（未入 bib） | Stevenson, C., Smal, I., Baas, M., Grasman, R., & van der Maas, H. (2022). Putting GPT-3's creativity to the (alternative uses) test. *arXiv preprint arXiv:2206.08932*. | ICCC 2022；AUT 创造力实证 |
+| 83 | —（未入 bib） | Elyoseph, Z., Hadar-Shoval, D., Asraf, K., & Lvovsky, M. (2023). ChatGPT outperforms humans in emotional awareness evaluations. *Frontiers in Psychology, 14*, 1199058. | DOI: 10.3389/fpsyg.2023.1199058；LEAS 情绪觉察实证 |
+
+> 本批只登记书目信息供后续核对，**未向 `学位论文参考文献.bib` 写入任何条目**；bib 仍为 87 条。
+
 ## 引用状态速查
 
-- **正式版可用**：#8、#9、#13、#18、#21–26、#27–28、#38–48、#50–53、附1–附5、#7、增1–增7、2026-12-14 配比1–4/切换1–4/配比5（共 60 条）
+- **正式版可用**：#8、#9、#13、#18、#21–26、#27–28、#38–48、#50–53、附1–附5、#7、增1–增7、2026-12-14 配比1–4/切换1–4/配比5、2026-12-15 切换5–8（共 64 条）
 - **仅 arXiv / 预印本**（引用时标 arXiv 编号）：#10、#14、#16、#17、#20、#31、#35、#55、VLM1、VLM2、方法1（共 11 条）
 - **会议最终版**：#11、#12、#15、#19、#29、#30、#33、#36、#37、VLM3（共 10 条）
 - **网络报告**：#34
 - **⚑ 待终核 6 条**：#8、#32、#49、#50、#51、#52（卷期页从标准书目补全，投稿前用 DOI 或出版社页面核对一遍）
+
+
+## 2026-12-18 第二批待引用登记（#84–#87；按用户要求未写 bib）
+
+- Dayan, R., Uliel, B., & Koplewitz, G. (2024). Age against the machine—susceptibility of large language models to cognitive impairment: Cross sectional analysis. *BMJ, 387*, e081948. https://doi.org/10.1136/bmj-2024-081948
+- Koivisto, M., & Grassini, S. (2023). Best humans still outperform artificial intelligence in a creative divergent thinking task. *Scientific Reports, 13*, 13601. https://doi.org/10.1038/s41598-023-40858-3
+- Hubert, K. F., Awa, K. N., & Zabelina, D. L. (2024). The current state of artificial intelligence generative language models is more creative than humans on divergent thinking tasks. *Scientific Reports, 14*, 3440. https://doi.org/10.1038/s41598-024-53303-w
+- Kosinski, M. (2024). Evaluating large language models in theory of mind tasks. *PNAS, 121*(45), e2405460121. https://doi.org/10.1073/pnas.2405460121
+
+
+## 2026-12-18 第三批待引用登记（#88–#91；按用户要求未写 bib）
+
+- Ullman, T. D. (2023). *Large language models fail on trivial alterations to theory-of-mind tasks* (arXiv:2302.08399v5). https://arxiv.org/abs/2302.08399
+- Binz, M., & Schulz, E. (2024). *Turning large language models into cognitive models*. ICLR 2024. https://arxiv.org/abs/2306.03917
+- Ettinger, A. (2020). What BERT is not: Lessons from a new suite of psycholinguistic diagnostics for language models. *Transactions of the Association for Computational Linguistics, 8*, 34–48. https://doi.org/10.1162/tacl_a_00298
+- Takenami, Y., Huang, Y. J., Murawaki, Y., & Chu, C. (2025). *How does cognitive bias affect large language models? A case study on the anchoring effect in price negotiation simulations* (arXiv:2508.21137v2). https://arxiv.org/abs/2508.21137
+
+
+## 2026-12-18 第四批待引用登记（#92–#95；按用户要求未写 bib）
+
+- Ye, H., Jin, J., Xie, Y., Zhang, X., & Song, G. (2025). *Large language model psychometrics: A systematic review of evaluation, validation, and enhancement* (arXiv:2505.08245). https://arxiv.org/abs/2505.08245
+- Hendrycks, D., Song, D., Szegedy, C., et al. (2025). *A definition of AGI* (arXiv:2510.18212). https://arxiv.org/abs/2510.18212
+- Tang, Z., & Kejriwal, M. (2024). *Humanlike cognitive patterns as emergent phenomena in large language models* (arXiv:2412.15501). https://arxiv.org/abs/2412.15501
+- Du, C., Zheng, Y., Guo, Q., & Liu, G. (2025). 大语言模型的人工心理理论：证据、界定与挑战. *心理科学进展, 33*(12), 2027–2042. https://doi.org/10.3724/SP.J.1042.2025.2027（本地阅读版：ChinaXiv:202508.00399v1）
+
+
+## 2026-12-18 第五批待引用登记（#96–#99；按用户要求未写 bib）
+
+- Cui, Z., Li, N., & Zhou, H. (2025). *A large-scale replication of scenario-based experiments in psychology and management using large language models*. Nature Computational Science. https://doi.org/10.1038/s43588-025-00840-7（本地阅读版：arXiv:2409.00128，预印本题名略有不同）
+- Wang, P., Xiao, Z., Chen, H., & Oswald, F. L. (2024). *Will the real Linda please stand up...to large language models? Examining the representativeness heuristic in LLMs*. COLM 2024. https://arxiv.org/abs/2404.01461
+- Tong, H., Yue, Z., Zhao, F., Lin, E., Jia, L., Chen, R., Sun, Y., Zhang, Q., & Zeng, Y. (2026). *CogToM: A comprehensive theory of mind benchmark inspired by human cognition for large language models* (arXiv:2601.15628v1). https://arxiv.org/abs/2601.15628
+- Strachan, J. W. A., Albergo, D., Borghini, G., Pansardi, O., Scaliti, E., Gupta, S., Saxena, K., Rufo, A., Panzeri, S., Manzi, G., Graziano, M. S. A., & Becchio, C. (2024). Testing theory of mind in large language models and humans. *Nature Human Behaviour, 8*, 1285–1295. https://doi.org/10.1038/s41562-024-01882-z
+
+
+## 2026-12-18 第六批待引用登记（#100–#103；按用户要求未写 bib）
+
+- Lampinen, A. K., Dasgupta, I., Chan, S. C. Y., Sheahan, H. R., Creswell, A., Kumaran, D., McClelland, J. L., & Hill, F. (2024). Language models show human-like content effects on reasoning tasks. *PNAS Nexus, 3*(8), pgae233. https://doi.org/10.1093/pnasnexus/pgae233（本地阅读版：arXiv:2207.07051v4）
+- Hagendorff, T., & Fabi, S. (2023). *Human-like intuitive behavior and reasoning biases emerged in language models—and disappeared in GPT-4* (arXiv:2306.07622v1). https://arxiv.org/abs/2306.07622
+- Aher, G., Arriaga, R. I., & Kalai, A. T. (2023). Using large language models to simulate multiple humans and replicate human subject studies. *Proceedings of the 40th International Conference on Machine Learning*, PMLR 202, 337–371. https://proceedings.mlr.press/v202/aher23a.html
+- Horton, J. J., Filippas, A., & Manning, B. S. (2026). *Large language models as simulated economic agents: What can we learn from Homo silicus?* (arXiv:2301.07543v2, 2026-02-26). https://arxiv.org/abs/2301.07543v2
+
+
+## 2026-12-18 最终批待引用登记（#104–#107；按用户要求未写 bib）
+
+- Chen, Y., Liu, T. X., Shan, Y., & Zhong, S. (2023). The emergence of economic rationality of GPT. *Proceedings of the National Academy of Sciences, 120*(51), 2316205120. https://doi.org/10.1073/pnas.2316205120（本地阅读版：arXiv:2305.12763v3）
+- Mei, Q., Xie, Y., Yuan, W., & Jackson, M. O. (2024). *A Turing test: Are AI chatbots behaviorally similar to humans?* (arXiv:2312.00798v2). https://arxiv.org/abs/2312.00798v2
+- Serapio-García, G., Safdari, M., Crepy, C., Sun, L., Fitz, S., Romero, P., Abdulhai, M., Faust, A., & Matarić, M. (2025). *Personality traits in large language models* (arXiv:2307.00184v4, 2025-03-11). https://arxiv.org/abs/2307.00184v4
+- Hofmann, V., Kalluri, P. R., Jurafsky, D., & King, S. (2024). Dialect prejudice predicts AI decisions about people’s character, employability, and criminality. https://arxiv.org/abs/2403.00742（本地为 arXiv:2403.00742v1）

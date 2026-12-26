@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>综述｜以大模型为被试的实验设计分类汇总</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --fg:#1f2328; --muted:#57606a; --border:#d8dee4;
+  --c1:#cf222e; --c2:#0969da; --c3:#8250df; --c4:#9a6700; --c5:#1a7f37; --c6:#0f766e; --c7:#6e7781;
+  --c1s:#fff1f0; --c2s:#eef5ff; --c3s:#f6f0ff; --c4s:#fff8e6; --c5s:#eef8f0; --c6s:#eaf7f5; --c7s:#f2f3f5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 24px 80px}
+header{border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:24px}
+h1{font-size:26px;font-weight:600;margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.meta{color:var(--muted);font-size:12px;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 24px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.kpi .n{font-size:26px;font-weight:600;line-height:1.2}
+.kpi .l{color:var(--muted);font-size:12px;margin-top:4px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:16px 0}
+.box h2{font-size:17px;font-weight:600;margin:0 0 10px}
+.box p{margin:6px 0}
+.figure{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px 8px;margin:18px 0}
+.figure figcaption{font-size:12px;color:var(--muted);margin-top:6px;text-align:center}
+.figure svg{display:block;width:100%;height:auto}
+.sec{margin:30px 0 0}
+.sec-hd{display:flex;align-items:center;gap:10px;border-left:4px solid var(--bar);padding-left:12px;margin-bottom:6px}
+.sec-hd h2{font-size:18px;font-weight:600;margin:0}
+.sec-hd .cnt{font-size:12px;color:var(--bar);background:var(--bar-bg);border-radius:12px;padding:2px 10px;font-weight:600}
+.sec-desc{color:var(--muted);font-size:13px;margin:0 0 14px 16px}
+.paper{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:10px 0;border-top:3px solid var(--bar)}
+.paper-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#fff;background:var(--bar);border-radius:5px;padding:1px 7px;font-weight:600}
+.ptitle{font-size:15px;font-weight:600}
+.pyear,.year{font-size:12px;color:var(--muted)}
+.tag{font-size:11px;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:1px 8px}
+.row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:3px 0;font-size:13px}
+.row .k{color:var(--muted);font-weight:600;white-space:nowrap}
+.row .v{margin:0}
+.finding{color:#24292f}
+.plinks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:12px}
+.plinks a{color:var(--c2);text-decoration:none;font-weight:600}
+.plinks a:hover{text-decoration:underline}
+.plinks .nolink,td .nolink{color:var(--muted)}
+details{margin-top:8px}
+details li{margin:3px 0}
+td a{color:var(--c2);text-decoration:none;white-space:nowrap}
+td a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600;position:sticky;top:0}
+tr:nth-child(even) td{background:#fbfcfd}
+.note{font-size:12px;color:var(--muted)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);padding:1px 5px;border-radius:4px;font-size:12px}
+.foot{margin-top:36px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:1fr}.row .k{color:var(--fg)}}
+@media print{body{background:#fff}.paper,.box,.figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>以大模型为被试的实验设计分类汇总</h1>
+  <p class="sub">基于本综述库已完成的中文译稿（含全文翻译与分节详译）并逐篇回核本地 PDF 原文：把人类认知心理学范式迁移到 LLM / VLM 上的实证研究，按"测什么—怎么测—测了哪些模型"三要素拆解并分类。</p>
+  <p class="meta">初版 2026-12-18 · 原文复核修订 2026-12-26 · 数据来源：<code>中文翻译稿/</code> 各篇中文译稿（部分长篇为分节详译）、本地 PDF 原文与 <code>译文要点.md</code> · 实证部分共 46 张卡（8 类），对应 45 项独立研究（#17 v2 与 #64 v1 同源两版合并计 1 项）；#92–#95 为 4 张方法学框架卡，不计入实证（#80/#81 无实证卡）</p>
+<p style="margin-top:8px;font-size:13px"><a href="工作台.html" style="color:#2563eb;text-decoration:none;font-weight:600">🏠 工作台</a> &nbsp;·&nbsp; <a href="文献与三实验关联_图解版.html" style="color:#2563eb;text-decoration:none;font-weight:600">📊 三实验关联图解</a> &nbsp;·&nbsp; <b style="color:#1f2328">🧪 实验设计分类（本页）</b> &nbsp;·&nbsp; <a href="统计指标与方法汇总.html" style="color:#2563eb;text-decoration:none;font-weight:600">📐 统计指标与方法</a> &nbsp;·&nbsp; <a href="paper/index.html" style="color:#2563eb;text-decoration:none;font-weight:600">🗂 PDF/译稿总索引</a> &nbsp;·&nbsp; <a href="文献数值数据总库.html" style="color:#2563eb;text-decoration:none;font-weight:600">📈 文献数值数据总库</a></p>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="n">45</div><div class="l">项独立实证研究（共 46 张实证卡，8 类）</div></div>
+  <div class="kpi"><div class="n">8</div><div class="l">实验类型（按认知构念 / 范式）</div></div>
+  <div class="kpi"><div class="n">9+</div><div class="l">被测试的模型家族</div></div>
+  <div class="kpi"><div class="n">108</div><div class="l">单卡最多受测 VLM 数（#64 v1；#17 v2 为 47）</div></div>
+</div>
+
+<div class="box">
+  <h2>口径说明（什么纳入、什么排除）</h2>
+  <p><b>纳入</b>：把 LLM / VLM 当作实验被试，系统操纵刺激或任务条件、并以行为/内部指标测量的实证研究（46 张实证卡，对应 45 项独立研究）。</p>
+  <p><b>边界纳入并标注</b>（与卡片标签“边界纳入”一致）：① <b>#14 自注意力限制 WM</b>——训练自研的极简 Transformer 做机制分析，非现成大模型；② <b>#36 / #37 阅读时间探针</b>——用 LLM 表征去<em>预测人类</em>阅读时间，方向是"模型当认知模型"而非"模型当被试"；③ <b>#89 将 LLM 转化为认知模型</b>——提取 LLaMA-65B 嵌入在人的选择数据上训练正则逻辑回归读出层（CENTaUR），非全参微调，同属“模型作为认知模型”的边界项。</p>
+  <p><b>排除</b>：纯人类被试研究（Miyake、Kirchner、Rogers & Monsell 等范式源头）、纯架构/工程论文（Vaswani、FlashAttention、GLU、Switch）、以及无自身实验的方法论文章（<b>#10 机器心理学、#80 Shiffrin & Mitchell 评论、#81 Ivanova 方法学</b>）。#80/#81 仍保留全文译稿，并作为效度规则来源在卡片外说明。</p>
+  <p class="note">注（版本去重口径）：统计“独立研究数”时，同一预印本的不同版本只计一项。#64（arXiv:2505.18969 v1，2025-05-25，4 页短版，108 VLM）与 #17（同号 v2，2026-02-27，改题《Increasing Computation》，47 VLM）为同一预印本两版；因样本规模与范式参数差异较大，本页保留两张版本卡与两行总表以便对照追溯，但独立研究数合并计 1 项（46 张实证卡 = 45 项独立研究），与 #64 译稿“勿作两条独立文献”的裁定一致。</p>
+</div>
+
+<figure class="figure">
+  <svg viewBox="0 0 900 300" role="img" aria-label="八类大模型实证研究的分类全景图">
+    <title>大模型实验八类分类全景</title>
+    <desc>中心节点为以大模型为被试的实验，下分冲突与认知控制、工作记忆与N-back、执行功能成套、任务切换与干扰、决策推理类比、测量效度方法、规模与涌现、社会情绪与心理理论八类。</desc>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <rect x="360" y="18" width="180" height="52" rx="10" fill="#1f2328"/>
+    <text x="450" y="40" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="600" font-family="sans-serif">以大模型为被试的实验</text>
+    <text x="450" y="58" text-anchor="middle" fill="#d0d7de" font-size="12" font-family="sans-serif">45 项（46 卡）· 8 类</text>
+    <g stroke="#c6cdd4" stroke-width="1.2" fill="none" marker-end="url(#ah)">
+      <line x1="450" y1="70" x2="60" y2="166"/><line x1="450" y1="70" x2="168" y2="166"/>
+      <line x1="450" y1="70" x2="276" y2="166"/><line x1="450" y1="70" x2="384" y2="166"/>
+      <line x1="450" y1="70" x2="492" y2="166"/><line x1="450" y1="70" x2="600" y2="166"/>
+      <line x1="450" y1="70" x2="708" y2="166"/><line x1="450" y1="70" x2="816" y2="166"/>
+    </g>
+    <g font-family="sans-serif" text-anchor="middle">
+      <g><rect x="12" y="170" width="96" height="94" rx="9" fill="#fff" stroke="#cf222e" stroke-width="2"/><text x="60" y="196" fill="#1f2328" font-size="12">冲突与</text><text x="60" y="214" fill="#1f2328" font-size="12">认知控制</text><text x="60" y="248" fill="#cf222e" font-size="15" font-weight="600">7 卡</text></g>
+      <g><rect x="120" y="170" width="96" height="94" rx="9" fill="#fff" stroke="#0969da" stroke-width="2"/><text x="168" y="196" fill="#1f2328" font-size="12">工作记忆</text><text x="168" y="214" fill="#1f2328" font-size="12">与 N-back</text><text x="168" y="248" fill="#0969da" font-size="15" font-weight="600">3 卡</text></g>
+      <g><rect x="228" y="170" width="96" height="94" rx="9" fill="#fff" stroke="#8250df" stroke-width="2"/><text x="276" y="196" fill="#1f2328" font-size="12">执行功能</text><text x="276" y="214" fill="#1f2328" font-size="12">成套评估</text><text x="276" y="248" fill="#8250df" font-size="15" font-weight="600">4 卡</text></g>
+      <g><rect x="336" y="170" width="96" height="94" rx="9" fill="#fff" stroke="#9a6700" stroke-width="2"/><text x="384" y="196" fill="#1f2328" font-size="12">任务切换</text><text x="384" y="214" fill="#1f2328" font-size="12">与干扰</text><text x="384" y="248" fill="#9a6700" font-size="15" font-weight="600">2 卡</text></g>
+      <g><rect x="444" y="170" width="96" height="94" rx="9" fill="#fff" stroke="#1a7f37" stroke-width="2"/><text x="492" y="196" fill="#1f2328" font-size="11">决策·推理</text><text x="492" y="214" fill="#1f2328" font-size="12">·类比·创造</text><text x="492" y="248" fill="#1a7f37" font-size="15" font-weight="600">11 卡</text></g>
+      <g><rect x="552" y="170" width="96" height="94" rx="9" fill="#fff" stroke="#0f766e" stroke-width="2"/><text x="600" y="196" fill="#1f2328" font-size="12">测量效度</text><text x="600" y="214" fill="#1f2328" font-size="12">与方法学</text><text x="600" y="248" fill="#0f766e" font-size="15" font-weight="600">10 卡</text></g>
+      <g><rect x="660" y="170" width="96" height="94" rx="9" fill="#fff" stroke="#6e7781" stroke-width="2"/><text x="708" y="196" fill="#1f2328" font-size="12">规模与</text><text x="708" y="214" fill="#1f2328" font-size="12">涌现能力</text><text x="708" y="248" fill="#6e7781" font-size="15" font-weight="600">3 卡</text></g>
+      <g><rect x="768" y="170" width="96" height="94" rx="9" fill="#fff" stroke="#b42318" stroke-width="2"/><text x="816" y="196" fill="#1f2328" font-size="11">社会情绪</text><text x="816" y="214" fill="#1f2328" font-size="11">与心理理论</text><text x="816" y="248" fill="#b42318" font-size="15" font-weight="600">6 卡</text></g>
+    </g>
+  </svg>
+  <figcaption>图 1 · 八类实验全景；"测量效度与方法学"含 3 篇边界纳入项</figcaption>
+</figure>
+
+<figure class="figure">
+  <svg viewBox="0 0 820 250" role="img" aria-label="大模型认知实验的通用设计流程">
+    <title>通用实验设计流程</title>
+    <desc>从呈现刺激、下达任务、操纵条件、采集输出到对照人类基线的五步流程。</desc>
+    <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g font-family="sans-serif">
+      <g><rect x="33" y="60" width="130" height="106" rx="9" fill="#fff" stroke="#0969da" stroke-width="1.5"/><text x="98" y="86" text-anchor="middle" fill="#0969da" font-size="14" font-weight="600">呈现刺激</text><text x="98" y="112" text-anchor="middle" fill="#1f2328" font-size="12">色词图 / 字母串</text><text x="98" y="132" text-anchor="middle" fill="#1f2328" font-size="12">卡片 / 对话历史</text></g>
+      <g><rect x="189" y="60" width="130" height="106" rx="9" fill="#fff" stroke="#8250df" stroke-width="1.5"/><text x="254" y="86" text-anchor="middle" fill="#8250df" font-size="14" font-weight="600">下达任务</text><text x="254" y="112" text-anchor="middle" fill="#1f2328" font-size="12">命名墨色 / 匹配</text><text x="254" y="132" text-anchor="middle" fill="#1f2328" font-size="12">分类 / 回忆</text></g>
+      <g><rect x="345" y="60" width="130" height="106" rx="9" fill="#fff" stroke="#cf222e" stroke-width="1.5"/><text x="410" y="86" text-anchor="middle" fill="#cf222e" font-size="14" font-weight="600">操纵条件</text><text x="410" y="112" text-anchor="middle" fill="#1f2328" font-size="12">一致 / 冲突</text><text x="410" y="132" text-anchor="middle" fill="#1f2328" font-size="12">负荷 · 切换 · 词表长</text></g>
+      <g><rect x="501" y="60" width="130" height="106" rx="9" fill="#fff" stroke="#1a7f37" stroke-width="1.5"/><text x="566" y="86" text-anchor="middle" fill="#1a7f37" font-size="14" font-weight="600">采集输出</text><text x="566" y="112" text-anchor="middle" fill="#1f2328" font-size="12">准确率 / logprob</text><text x="566" y="132" text-anchor="middle" fill="#1f2328" font-size="12">注意力 / 表征</text></g>
+      <g><rect x="657" y="60" width="130" height="106" rx="9" fill="#fff" stroke="#0f766e" stroke-width="1.5"/><text x="722" y="86" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="600">对照人类</text><text x="722" y="112" text-anchor="middle" fill="#1f2328" font-size="12">常模 / 反应时</text><text x="722" y="132" text-anchor="middle" fill="#1f2328" font-size="12">效应方向</text></g>
+    </g>
+    <g stroke="#8c959f" stroke-width="1.5" fill="none" marker-end="url(#ah2)">
+      <line x1="165" y1="113" x2="186" y2="113"/><line x1="321" y1="113" x2="342" y2="113"/>
+      <line x1="477" y1="113" x2="498" y2="113"/><line x1="633" y1="113" x2="654" y2="113"/>
+    </g>
+    <text x="410" y="207" text-anchor="middle" fill="#57606a" font-size="13" font-family="sans-serif">人类经典范式 → 文本/图像适配 → 大模型被试 → 行为与机制指标读出</text>
+  </svg>
+  <figcaption>图 2 · 几乎所有实验共享的"范式迁移"骨架；差异集中在操纵变量与读出指标</figcaption>
+</figure>
+
+<!-- ============ 第 1 节 ============ -->
+<section class="sec" style="--bar:#cf222e;--bar-bg:#fff1f0">
+  <div class="sec-hd"><h2>一、冲突与认知控制</h2><span class="cnt">7 张卡</span></div>
+  <p class="sec-desc">核心阵营。把 Stroop / Flanker / 一致性效应搬到 LLM·VLM，测"能否优先目标信息、抑制优势干扰"。也是本综述 e1（Stroop-like）的直接文献支点。</p>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#12</span><span class="ptitle">Transformer 注意力中的执行控制缺陷</span><span class="year">（含 #12b 补充材料）</span><span class="tag">e1 核心</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/12_Patel_Wang_Fan_2026_Deficient_executive_control_in_transformer_attention.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/12-Transformer注意力中的执行控制缺陷_中文翻译.md" target="_blank">📝 中文译稿</a><a href="中文翻译稿/02_LLM_VLM认知/12b-Transformer注意力执行控制缺陷_补充材料_中文翻译.md" target="_blank">📝 补充材料译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">注意力的执行控制：在竞争信息下解决冲突、并在冲突加剧时自适应上调控制的能力。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">色词 Stroop + 词表长度操纵。颜色命名任务为被试内 5 条件（一致、不一致、混合、中性词、非词 X 串控制）× 5 词表长度（1/5/10/20/40）；词阅读任务只用前 4 个条件（不含非词控制）× 5 种词表长度；以准确率为指标；每个试次独立聊天实例呈现 PNG 词表。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">主研究 GPT-4o、Claude 3.5 Sonnet（n=30）；补充检验三个早期思维链模型 GPT-5、Claude Opus 4.1、Gemini 2.5 Pro（2025 年 9 月 1–5 日测试，n=5）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">短词表出现类人冲突效应；长词表下颜色命名显著退化且须分条件报告：纯不一致颜色命名块 40 词时 GPT-4o 15%、Claude 3.5 Sonnet 24%（原文 GPT-4o 图 Fig. 1a / Claude 图 Fig. 1c）；混合条件内不一致子试次随词表扩大急剧下滑，Claude 3.5 Sonnet 在 10/20/40 词表分别为 61%/58%/10%（原文 Fig. 2c 段落），GPT-4o 混合内不一致 10 词为 46%、20/40 词跌至 1%（混合总体准确率勿混：GPT-4o 在 1/5/10/20/40 词为 100%/99%/72%/52%/41%［Fig. 2a］，Claude 在 5/10/20/40 词为 99%/79%/78%/约 50%［Fig. 2c 段落］）；而 90%（Claude，40 词）与 92%（GPT-4o，40 词）出自词阅读任务的词不一致条件（原文 p.5），并非混合内颜色命名——一致条件与词阅读整体保持相对稳健，但纯不一致与混合内不一致的跨上下文冲突解决存在架构级限制。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#16</span><span class="ptitle">视觉语言模型中的冲突适应</span><span class="tag">e1 核心 · 机制</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/16_Hu_2025_Conflict_adaptation_in_VLMs.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/16-视觉语言模型中的冲突适应_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">序列 Stroop 中的冲突适应（前摄控制），及其表征基础——是否存在"冲突调节"的神经单元。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">两着色词序列（CC/CI/IC/II 四类，六色），要求命名墨水颜色；比较 II 与 CI 条件下第二个正确颜色词元的平均对数概率（II &gt; CI 表示出现冲突适应）；进一步用稀疏自编码器 / 转码器在内部识别“超节点”，并做因果消融。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">13 个开源 VLM（Gemma、InternVL、Molmo、Qwen 系列）；机制分析聚焦 InternVL 3.5 4B（其语言骨干 Qwen3 4B 有可用转码器）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">13 个中 12 个出现冲突适应；唯一例外 Qwen2.5-VL-72B 呈反向模式（reverse conflict adaptation，作者推测与天花板效应有关，非定论）；在 24–25 层分离出冲突调节超节点，消融使 CI 错误 ×3.38（17.5%→59.2%）、II 错误 ×8.33（2.5%→20.8%），对 CC/IC 影响很小。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#17</span><span class="ptitle">增加计算量解决视觉语言模型中的冲突</span><span class="tag">e1 核心 · 规模</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/17_Wang_etal_2026_Increasing_computation_resolves_conflicts_in_VLMs.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/17-增加计算量解决视觉语言模型中的冲突_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">VLM 是否具备认知控制，以及计算资源（以参数量为代理）如何调节冲突解决。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">构建 4,410 任务的基准，含七种冲突范式（Stroop、Flanker 及五种现实变体：Stroop-物体、视觉情境 vs 知识先验等），跨多难度与视觉复杂度，并加入"平方（squared）"高冲突变体；二元迫选，测一致 vs 不一致准确率，并绘制"准确率 ~ log 参数量"曲线对照人类强制反应时进程函数。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">47 个 VLM，参数量 1B–110B，开源 + 专有 API；开源在 8×A100 80GB 上推理。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">稳健一致性效应；大模型冲突解决更好；高冲突下大模型在不一致试次跌至机遇以下（“凹陷”）、小模型停在机遇水平——映射人类短加工时间的需求-资源关系，证明确为干扰而非单调改善。版本说明：本卡为 arXiv:2505.18969 v2（2026-02-27，改题 Increasing Computation Resolves Conflicts in Vision-Language Models，47 个 VLM、4,410 任务），与 #64（同号 v1）同源；统计独立研究数时两卡合并计为 1 项。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#56</span><span class="ptitle">RED 是什么颜色？VLM 偏好"读"而非"看"</span><span class="year">Teker et al., 2026</span><span class="tag">e1 同题先行</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/56_Teker_etal_2026_What_is_the_Color_of_RED_VLMs_prefer_to_read.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/56-Teker2026-RED是什么颜色_VLM偏好读而非看_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">词-墨色冲突时 VLM 优先采信哪条线索，以及线索在嵌入空间中的显著性与可引导性。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">Stroop 数据集（词串 + 墨色，一致/不一致），词向与墨向两种提示各做一次前向；对比式模型按各自打分函数选最高提示（CLIP 取余弦相似度最高提示；SigLIP-2 对 image-text logits 经 sigmoid 并归一化后取概率最高提示），生成式模型映射到十类颜色；再做假词、字号/对比度操纵、CLIP 亚群体嵌入引导与真实感冲突图（FLUX.1 生成）。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">对比式 CLIP、SigLIP-2；生成式 6 个：BLIP-2、InstructBLIP、Kosmos-2、LLaVA、GIT、Qwen2-VL-7B-Instruct。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">压倒性偏好词：CLIP 词向 97.8% vs 墨向 20.0%，SigLIP-2 100.0% vs 5.6%；在 CLIP 内部，词编码 ℓ2 范数 6.36（模块化）远大于墨色 2.99（共线 cos≈0.79），词引导成功率远高于墨色。Qwen2-VL-7B 墨色准确率随提示措辞从 31.1%→60.0%。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#57</span><span class="ptitle">LLM 中的冲突与一致性效应：权重内与上下文竞争</span><span class="year">Hu et al., 2026</span><span class="tag">e1 机制支柱</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/57_Hu_etal_2026_Conflict_congruency_effects_LLMs_verbal_conflict_task.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/57-Hu2026-LLM冲突与一致性效应_权重内与上下文竞争_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">一致性效应的机制：是否源于"权重内默认映射"与"上下文内规则映射"的竞争。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">纯言语"蜡笔"任务：前缀给两条 if-then 规则，词干诱发默认同色补全；一致/不一致各 40 提示共 80；指标 ΔP 与 Δlog P（正确-竞争词的下一 token 概率差）；再做因果归因图、注意力分析与消融，并做 LoRA 微调与规则集 2→5 条的操纵。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">主分析 Gemma-2-2B；稳健性/规模检验 6 个 Pythia（410M–12B）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">7 模型中 6 个强一致性效应；分离出“短程注意表面色线索”（一致条件占优）与“长程注意规则前缀”（不一致条件占优）两通路；消融对“被满足后件”（satisfied consequent, SC）词元位置的注意力使不一致 ΔP 崩塌；微调增强同色倾向→不一致受损/一致受益的分岔，复现 Stroop 干扰与易化双效应。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#64</span><span class="ptitle">机器心理物理学：VLM 中的认知控制</span><span class="year">Luo et al., 2025</span><span class="tag">e1 核心 · 大规模</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/64_Luo_etal_2025_Machine_psychophysics_cognitive_control_OSF.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/64-Luo等2025-机器心理物理学_视觉语言模型中的认知控制_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">VLM 的认知控制与冲突加工，并检验是否可测出稳定的个体差异。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">Stroop + 字母 Flanker + 数字 Flanker 三任务，各含标准版与"平方（squared）"变体（增设刺激-反应层第二重冲突，四条件 FC/FI/SCRI/SIRC）；共 2,220 试次，二元迫选；用 squared 版规避标准任务触顶、放大个体差异。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">108 个 VLM。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">稳健一致性效应（Stroop t=8.99, p&lt;10⁻¹⁴）；squared 任务揭示“标准任务触顶 ≠ 真正控制”，GPT-4o 在层级冲突下仍脆弱；个体差异稳健。版本说明：本卡为 arXiv:2505.18969 v1（2025-05-25，4 页短版，108 个 VLM、2,220 试次）；与 #17（同号 v2，47 个 VLM、4,410 任务）同源，统计独立研究数时两卡合并计为 1 项。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#100</span><span class="ptitle">语言推理中的类人内容效应</span><span class="year">Lampinen et al., 2024</span><span class="tag">NLI · 三段论 · Wason</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/100_Lampinen_etal2024_Content_effects_reasoning_PNASNexus_arXiv2207.07051v4.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/100-Lampinen等2024-语言模型在推理任务中表现类人内容效应_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">固定逻辑结构后，语义内容一致、冲突或无意义是否改变推理准确率、置信度与错误模式。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">新建 NLI、三段论、Wason 三类刺激；内容一致/冲突/无意义；似然与 DC-PMI 评分；混合效应 logistic 回归；人类 RT 与模型置信度关联。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">Chinchilla 70B、PaLM 2-M/L、Flan-PaLM 2、GPT-3.5-turbo-instruct；人类首轮 625 人、追加 360 人。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">NLI 内容效应弱；三段论有强信念偏差；Wason 现实规则促进成绩。模型置信度与人类 RT 负相关，但错误模式并非完全一致。</span></div>
+  </div>
+</section>
+
+<section class="sec" style="--bar:#0969da;--bar-bg:#eef5ff">
+  <div class="sec-hd"><h2>二、工作记忆与 N-back</h2><span class="cnt">3 张卡</span></div>
+  <p class="sec-desc">用 N-back 的负荷参数（N=1,2,3…）测"维持并更新信息"的容量上限；也是本综述 e3 的直接先导。</p>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#13</span><span class="ptitle">ChatGPT 的工作记忆容量：一项实证研究</span><span class="year">Gong et al., 2024</span><span class="tag">e3 直接先导</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/13_Gong_etal_2023_Working_memory_capacity_of_ChatGPT_AAAI2024.pdf" target="_blank">📄 原文PDF·正式版</a><a href="paper/02_LLM_VLM_Cognition/13_Gong_etal_2023_Working_memory_capacity_of_ChatGPT_arXiv2305.03731.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/13-ChatGPT工作记忆容量_实证研究_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">言语与空间工作记忆容量的上限，以及指令策略是否改变该上限。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">逐试次 n-back（n=1,2,3），每 n 生成 50 块 × 24 字母序列（8 匹配 / 16 不匹配），匹配回“m”、不匹配回“-”；基线 + 3 个变体（噪声：插入 3–6 噪声符号、反馈、CoT 推理）共 4 种条件；空间版用 3×3 ASCII 网格中字母 X 的位置。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">主测 gpt-3.5-turbo；跨模型对比 7 个：Bloomz-7B、Bloomz-7B1-mt、ChatGLM-6B v1.0/v1.1、GPT-4、Vicuna-7B、Vicuna-13B。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">ChatGPT 的容量上限与人类惊人相似，指令策略不改变基本模式；GPT-4 容量远超其他模型；开源模型容量都很低且彼此难区分。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#14</span><span class="ptitle">自注意力限制 Transformer 模型的工作记忆容量</span><span class="year">Gong & Zhang, 2024</span><span class="tag">e3 · 边界纳入</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/14_Gong_Zhang_2024_Self_attention_limits_WM_capacity_arXiv_v2.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/14-自注意力限制Transformer模型工作记忆容量_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">自注意力机制是否是 N-back 容量限制的成因（机制层可解释性）。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">用与 #13 同程序生成 N-back 数据（24 字母、8 匹配 16 不匹配；N∈{1..6}，800 训练/200 测试），训练 vanilla decoder-only Transformer（1 层 1 头，去 FFN 与 LayerNorm），每 N 训练 50 个模型；分析注意力分数是否聚合到 N-back 位置、以及注意力矩阵总熵随 N 的变化。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">自研极简 Transformer（非现成大模型）——故列为边界纳入项。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">注意力分数随训练逐渐聚合到 N-back 位置；注意力矩阵总熵随 N 增大而增加——容量限制的根源是注意力分数在长距离上的弥散。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#15</span><span class="ptitle">语言模型是否理解被赋予的认知任务？基于 N-back 的考察</span><span class="tag">e3 直接对照</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/15_Hu_Lewis_2025_Do_LMs_understand_cognitive_tasks_Nback.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/15-N-Back范式下语言模型是否理解所给认知任务_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">模型的糟糕表现究竟来自认知能力局限，还是"没理解任务 / 没维持住任务集"（任务理解混淆）。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">沿用 #13 数据集，要求以"{当前字母}和{n-back字母}是相同/不同"格式作答以把检索到的字母外显化；用逐步加难（最高 10-back）、多种替代提示、无演示条件，并分析注意力模式与 P_{n,m}。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-3.5 Turbo；Qwen 1.5-14B/32B、Qwen 2-72B、Llama 3.1-8B/70B、Gemma 2-9B/27B（共 8 个）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">差表现至少部分源于任务理解与任务集维持的局限；最佳模型 Llama-3.1-70B 在 10-back 仍能 57.1% 精确检索目标字母（任务准确率 71.92%），且在 1≤n&lt;10 范围内满足 max_m P_{n,m}=P_{n,n}、随 m 偏离 n 对称下降——提示存在真正的 n-back 理解。</span></div>
+  </div>
+</section>
+
+<section class="sec" style="--bar:#8250df;--bar-bg:#f6f0ff">
+  <div class="sec-hd"><h2>三、执行功能成套评估</h2><span class="cnt">4 张卡</span></div>
+  <p class="sec-desc">不止测单一能力，而是用成套任务剖面测"记忆、转换、抑制"的分离与结构，检验认知构念能否真正迁移到模型。</p>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#11</span><span class="ptitle">强记忆，弱控制：LLM 执行功能的实证研究</span><span class="tag">e3 动机来源</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/11_deLangis_etal_2026_Strong_memory_weak_control.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/11-强记忆弱控制_LLM执行功能实证研究_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">工作记忆容量是否迁移到认知灵活性与注意控制（执行功能三成分），以及推理模型能否弥补缺陷。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">三研究问题、五类 WM 任务（正背数字、倒背数字、阅读广度、运算广度、n-back）+ 侧抑制（Flanker）+ WCST；30 种提示排列做边际化（marginalize over prompts）；三家族 × 两规模，并对比推理/非推理变体；以人类常模粗略参考（原文表 1 标注 Human (approx)）为基线。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">6 个开源指令微调 LLM：Gemma2-9B/27B、Llama3.1-8B/70B、Qwen2-7B/72B；推理变体 DeepSeek-R1 蒸馏 Llama3.1-8B、Qwen3-8B/32B。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">多数 WM 任务 LLM 得分超过人类粗略常模，但容量增加不带来执行功能提升；侧抑制不一致条件明显偏弱（如 Llama-3.1-8B 不一致准确率 0.471，一致 0.944），WCST 远低于人类；推理改善侧抑制（Llama-3.1-8B 0.471→0.910）却代价高昂，WCST 改善有限。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#20</span><span class="ptitle">CogArena：LLM 认知能力结构的多方法评估</span><span class="tag">三实验定位参照</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/20_Hou_etal_2026_CogArena_multimethod_evaluation.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/20-CogArena_LLM认知能力结构多方法评估_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">LLM 的认知分数能否配得上"维度标签"——即五维剖面是否真的收敛、可分离、对干预有选择性、能跨家族迁移。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">程序化生成的 13 范式 × 5 理论分组（工作记忆：数字广度/n-back/运算广度；认知控制：Stroop/Flanker/Go-NoGo；情景记忆：DRM/来源监测/CVLT；心智理论：错误信念/EPITOME；元认知：校准/下注）；两级效度框架（行为特征、难度梯度、跨模态 + 收敛/判别、匹配干预、留一家族预测）；冻结的完全交叉干预（12 模型 × 13 范式 × 18 项目 × 7 条件）。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">主池 20 个开源文本 LLM（0.5B–47B），扩展池 55 个（20+ 家族）；6 个 VLM 做跨模态；4 个文本 LLM 做智能体试点。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">78 个范式相关中 77 个为正，第一主成分解释 49.8% 方差（与平均准确率 r=.99）——一个广泛表现轴；组内-组间差异小且依赖评分方式与家族；构念原生评分反转原始对比；五维稳定剖面的证据不成立。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#61</span><span class="ptitle">VLLM 在威斯康星卡片分类测试中展现人类水平认知灵活性</span><span class="year">Hao et al., 2025</span><span class="tag">e2 核心</span></div>
+    <p class="plinks"><a href="paper/08_Task_Switching/61_Hao_Alexandre_Yu_2025_WCST_VLLM_cognitive_flexibility_TCDS.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/08_任务切换/61-Hao等2025-视觉大语言模型在威斯康星卡片分类测试中展现人类水平认知灵活性_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">认知灵活性 / 定势转换（set-shifting），并用角色扮演模拟 PFC 损伤后的功能缺损。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">WCST-64 标准版（原文将视觉大模型缩写为 VLLM，非 vLLM 推理引擎），2×2 析因（输入模态：视觉 VI / 文本 TI × 提示策略 STA / CoT），每模型每条件重复 10 次；30 名健康成人基线；指标完成类别数 CC（另报告 0–1 标度化 CC）、持续性错误 PE、非持续性错误 NPE、首类所需试次等；另设 ALIEN Task 变体（换术语/刺激/框架）排除记忆。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-4o、Gemini-1.5 Pro、Claude-3.5 Sonnet。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">CoT-TI 一致最优：标准化 CC（0–1 标度）Claude-3.5 为 1.00（人类基线 0.95），Gemini 0.96、GPT-4o 0.92；TI 一致优于 VI，但存在重要知觉混淆边界——原文表 II 中 GPT-4o 视觉数牌数量识别（Count）准确率为 0%（常把 5 张误判为 6 张，Overall 89.55%）；ALIEN Task 在 STA-TI 与 CoT-TI 复现同样模式，支持真实灵活性而非纯记忆；角色扮演可模拟目标维持/抑制/更新三类缺损。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#84</span><span class="ptitle">大语言模型对认知损害的易感性：MoCA 横断面研究</span><span class="year">Dayan et al., 2024</span><span class="tag">临床认知筛查</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/84_Dayan_Uliel_Koplewitz2024_Age_against_the_machine_BMJ.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/84-Dayan等2024-大语言模型对认知损害的易感性_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">注意、记忆、语言、视空间与执行功能综合剖面，以及 Stroop 干扰。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">MoCA 8.1 按患者指令实施；补充 Navon、饼干失窃、Poppelreuter 图和 Stroop；神经科医师评分。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-4、GPT-4o、Claude-3.5 Sonnet、Gemini-1.0、Gemini-1.5。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">MoCA 16–26/30；视空间/执行任务普遍薄弱，仅 GPT-4o 通过不一致 Stroop。临床“痴呆”仅为隐喻。</span></div>
+  </div>
+</section>
+
+<section class="sec" style="--bar:#9a6700;--bar-bg:#fff8e6">
+  <div class="sec-hd"><h2>四、任务切换与任务干扰</h2><span class="cnt">2 张卡</span></div>
+  <p class="sec-desc">测"任务上下文改变后是否留下残余干扰"——人类切换代价在 LLM 对话历史中的对偶，直接对应 e2。</p>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#53</span><span class="ptitle">LLM 任务干扰：对话历史中任务切换影响的初步研究</span><span class="year">Gupta et al., 2024</span><span class="tag">e2 LLM 对偶</span></div>
+    <p class="plinks"><a href="paper/08_Task_Switching/53_Gupta_etal_2024_LLM_Task_Interference_EMNLP2024.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/08_任务切换/53-Gupta2024-LLM任务干扰_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">对话历史中的任务切换是否导致后续任务表现下降，以及能否免参考地量化模型脆弱性。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">5 数据集（Gigaword、MMLU-AA、TweetQA、Rotten Tomatoes、MMLU-HA）× 15 种任务切换，构造 L 轮对话历史后测第 L+1 轮；提出免参考敏感性 τ = E[log ρ]，其中 ρ = Pθ(r*|无历史) / Pθ(r*|带历史)，r* 为零样本最大概率（argmax）回应；并做随机历史对照、教师强制 vs 自由运行对照、任务距离共识排序。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">Llama2-7b-chat、Mistral-7b-chat（开源小模型）；GPT-3.5、GPT-4（闭源大模型）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">多数切换显著退化，且不限模型规模（7B–175B），GPT-4 也不能幸免；少数切换反提升；随机历史不产生同类退化，故退化归因于任务改变本身而非噪声；退化是"模型×任务对"的函数，与回应长度无关、与任务距离仅弱相关。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#63</span><span class="ptitle">多模态任务干扰：历史—目标不匹配基准与分析</span><span class="year">Kawarada et al., 2026</span><span class="tag">e2 核心 · 多模态</span></div>
+    <p class="plinks"><a href="paper/08_Task_Switching/63_Kawarada_Ishigaki_Takamura_2026_Multimodal_task_interference_LREC.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/08_任务切换/63-Kawarada等2026-多模态任务干扰_历史与目标不匹配基准与分析_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">多模态 LLM 中历史—目标不匹配的干扰，及其方向性与各不匹配维度的相对权重。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">六个任务（RT、MMLU、TweetQA、VQAv2、OK-VQA、COCO Captions）按三维框架分类：模态 M、推理 R、答案格式 A；沿三轴系统操纵历史-目标不匹配，输入 N=1/3/5 个历史样例 + 1 个目标；教师强制构造历史，5 个随机种子，温度 0。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-4.1-mini（专有）；Gemma-3n、Qwen3-VL、Pixtral（开源权重）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">干扰高度方向性：文本→图像目标在 N=5 时灾难性下降（−19.02% 至 −42.70%，约 −19% 至 −43%），图像→文本降幅很小（N=5 时最大约 −7.8%，多数更小）；多维不匹配叠加放大；驱动强度为 模态 &gt; 答案格式 &gt; 推理要求（推理要求变化带来的退化最小）。</span></div>
+  </div>
+</section>
+
+<section class="sec" style="--bar:#1a7f37;--bar-bg:#eef8f0">
+  <div class="sec-hd"><h2>五、决策 · 推理 · 类比 · 创造</h2><span class="cnt">11 张卡</span></div>
+  <p class="sec-desc">把经典心理学任务（决策、信息搜索、因果推理、类比、发散思维）搬到 GPT-3，检验"能否被当作心理学被试"。</p>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#8</span><span class="ptitle">运用认知心理学理解 GPT-3</span><span class="year">Binz & Schulz, 2023 (PNAS)</span><span class="tag">方法论源头</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/08_Binz_Schulz_2023_Using_cognitive_psychology_to_understand_GPT3.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/08-运用认知心理学理解GPT-3_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">决策制定、信息搜索、深思（deliberation）、因果推理四类能力，与人类行为做直接对照。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">一系列经典实验：情景描述式决策任务、视界任务（horizon task，信息搜索；3,200 次模拟 ≈ 10 名被试的数据量）、两步任务（200 次模拟 × 20 轮，检验无模型 vs 基于模型 RL）、因果推理；用逻辑回归拟合选择概率并做鲁棒性改写检验。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-3（davinci 系列，经 OpenAI API）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">情景任务达/超人类、多臂老虎机优于人类、显现基于模型 RL 特征；但情景稍作改写即大幅偏离、无定向探索迹象、因果推理任务一败涂地。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#9</span><span class="ptitle">大语言模型中的涌现类比推理</span><span class="year">Webb et al., 2023</span><span class="tag">规则迁移</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/09_Webb_Holyoak_Lu_2023_Emergent_analogical_reasoning_in_LLMs.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/09-大语言模型中的涌现类比推理_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">零样本类比推理 / 抽象模式归纳能力，与人类被试直接比较。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">数字矩阵（Raven 式，变换题 1–5 规则 + 逻辑题 OR/XOR/AND）、字母串类比、UCLA 四项词语类比、故事类比、类比问题解决；GPT-3 用平均 token 对数概率为选项打分，温度 0，并与人类各任务样本量对照（矩阵 N=40、故事 N=54、字母串与词语 N=57）。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-3 四变体（davinci、code-davinci-002、text-davinci-002/003）；GPT-4 在故事类比上做初步测试。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">GPT-3 零样本下多数情境与人类相当或更强，涌现出类比求解能力；GPT-4 在故事类比上明显更好；code-davinci-002 在类代码结构任务强、在词语类比近机遇，揭示训练语料的取舍。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#82</span><span class="ptitle">用替代用途测试检验 GPT-3 的创造力</span><span class="year">Stevenson et al., 2022</span><span class="tag">发散思维 · 人类对照</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/82_Stevenson_etal_2022_GPT3_creativity_alternative_uses.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/82-Stevenson等2022-用替代用途测试检验GPT-3的创造力_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">GPT-3 在替代用途任务（AUT）上的创造性：原创性、有用性、surprise、语义距离与回答集合灵活性。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">对 book / fork / tin can 三物体生成用途；davinci-002，temperature .65–.80，frequency/presence penalty = 1；144 次运行。人类为 42 名学生的既有回答。盲评 1–5 分，spaCy 嵌入计算 1−cosine 语义距离，灵活性 = 类别数/回答数；层级回归控制个体/运行内相关。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-3 davinci-002；正式实验前用蒙特卡洛比较引擎、提示与参数。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">人类原创性（p=.004）、surprise（p=.050）与语义距离（p&lt;.001）更高；GPT-3 有用性更高（p&lt;.001）。两组均有原创性—有用性负相关；人类灵活性均值更高，但 GPT-3 方差更大且与 temperature 无关。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#85</span><span class="ptitle">最佳人类仍在创造性发散思维任务上胜过 AI</span><span class="year">Koivisto & Grassini, 2023</span><span class="tag">AUT · 均值与极值</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/85_Koivisto_Grassini2023_Best_humans_outperform_AI_divergent_thinking_SciRep.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/85-KoivistoGrassini2023-最佳人类仍在创造性发散思维任务上胜过AI_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">替代用途的原创性，以及平均 AI 优势与最佳人类优势是否并存。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">四物体 AUT；匹配回答数和 1–3 词长度；SemDis 语义距离均值/最大值 + 六名盲评者；混合模型。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-3.5、GPT-4、Copy.Ai；人类 256 人、AI 33 会话。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">AI 平均分更高，但最高语义距离仅 1 例由 AI 获得（Copy.Ai 对 pencil），其余最高者均为人类；最高主观评分也仅 2 例归 AI（ChatGPT-3/4 对 box）；主观评分与客观距离并不等价。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#86</span><span class="ptitle">生成式语言模型在发散思维任务上比人类更有创造力</span><span class="year">Hubert et al., 2024</span><span class="tag">三任务成套</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/86_Hubert_Awa_Zabelina2024_AI_more_creative_divergent_thinking_SciRep.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/86-Hubert等2024-生成式语言模型在发散思维任务上比人类更有创造力_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">AUT、后果任务、发散联想的流畅性、原创性与精细性。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">151 人对 151 个 GPT-4 会话；AUT/CT 按人类回答数 1:1 匹配流畅性；OCS（Open Creativity Scoring，底层为 GloVe 语义距离）+ 语义距离；DAT 两两余弦。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-4 界面版（未固定快照）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">匹配流畅性后 GPT-4 原创性评分均更高、精细性（elaboration = 每条有效回答的词数）更高；但未测有用性/适当性，抽象词可能抬高语义距离。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#91</span><span class="ptitle">认知偏差如何影响大语言模型：价格谈判中的锚定效应</span><span class="year">Takenami et al., 2025</span><span class="tag">多智能体谈判 · 客观+主观</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/91_Takenami_etal2025_Anchoring_price_negotiation_arXiv2508.21137.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/91-Takenami等2025-认知偏差如何影响大语言模型_价格谈判中的锚定效应_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">卖方初始报价是否改变成交价与买方效用，以及推理和人格是否调节锚定易感性。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">3 个条件（baseline、seller_anchor、seller_anchor_buyer_informed）各做 161 商品 × 2 次模拟，即每条件 N=322 次模拟（避免把 161×3×2 误算为 322）；大五人格随机（每维 3 个形容词）；客观效用 + 16 题满意度问卷（7 点 Likert，四维各 4 题，第 3/5 题反向计分）；Δu 与 Spearman 相关；Tmax=20。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-4o、GPT-4、Llama 3-70B、Qwen2.5-32B；推理买方 o1、QwQ-32B。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">卖方锚定显著提高卖方效用、降低买方效用；买方知情仅部分缓解；推理模型中 QwQ 不易受影响；人格与锚定易感性的相关不显著（补充：GPT-4o 的满意度并未因锚定提升，反而略有下降）。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#97</span><span class="ptitle">真正的 Linda 会站出来吗？代表性启发式</span><span class="year">Wang et al., 2024</span><span class="tag">REHEAT · 推理偏差</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/97_Wang_etal2024_REHEAT_COLM_arXiv2404.01461v4.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/97-Wang等2024-真正的Linda会站出来吗_大语言模型中的代表性启发式_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">基础比率、合取、析取、样本量不敏感、随机性误解、回归谬误六类代表性启发式。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">202 题（49 原题 + 153 改编）；统计原型题—中间题—情境题；直接回答、CoT、自一致性、ICL 与知识提醒；自动答案 + 人工推理评分。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-3.5、GPT-4、PaLM 2、LLaMA2-70B；153 名人类被试。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">标准提示准确率 14.8%–34.7%；四模型均现启发式偏差。具体知识提醒使 GPT-4 31.2% → 46.5%；答案正确不等于推理正确。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#101</span><span class="ptitle">类人直觉行为与推理偏差在 GPT-4 中消失</span><span class="year">Hagendorff &amp; Fabi, 2023</span><span class="tag">CRT · 语义错觉</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/101_Hagendorff_Fabi2023_Humanlike_intuition_reasoning_biases_arXiv2306.07622v1.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/101-HagendorffFabi2023-语言模型中的类人直觉行为与推理偏差及其在GPT-4中的消失_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">模型是否给出直觉但错误的答案；正确、直觉、异常回答的比例；错误倾向能否被提示改变。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">CRT 三型各 50 变式 + 50 语义错觉；自由回答、多选、CoT、逐步思考、1–45 正确示例；自动匹配 + 人工复核。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-1/2/3 多版本、GPT-Neo、OPT、Open Assistant、BLOOM、LLaMA、ChatGPT、GPT-4。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">text-davinci-003 的 CRT 直觉错误 86.7%；GPT-4 总正确率 97%、直觉错误约 2%。45 个正确示例使 GPT-3 正确率升至 77.5%。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#103</span><span class="ptitle">Homo silicus：模拟经济主体</span><span class="year">Horton et al., 2026</span><span class="tag">五组更新版实验</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/103_Horton_Filippas_Manning2026_Simulated_economic_agents_arXiv2301.07543v2.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/103-Horton等2026-作为模拟经济主体的大语言模型_从Homosilicus能学到什么_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">公平、社会偏好、现状偏差、风险态度与劳动替代；persona 校准能否提升对人类行为的预测。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">涨价/政治 persona；独裁者博弈；预算现状框架；彩票与镜像条件；最低工资招聘；多语言/替代/对抗变体；条件 logit 与回归。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-4/4o/3.5、Claude Haiku/Sonnet 3.5/3.7、Llama-3-70B、DeepSeek；招聘实验 43 模型。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">复现若干定性人类模式；校准 persona 混合的 MSE 0.094 vs 对照 0.182。AI 模拟是可执行理论，不替代真实人类证据。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#104</span><span class="ptitle">GPT 经济理性的涌现</span><span class="year">Chen et al., 2023</span><span class="tag">显示偏好 · GARP</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/104_Chen_etal2023_Emergence_economic_rationality_GPT_arXiv2305.12763.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/104-Chen等2023-GPT经济理性的涌现_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">风险、时间、社会、食物四领域的预算选择一致性；温度、价格框架、连续/离散与人口学设定的影响。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">每领域 25 选择×100 重复；CCEI/HMI/MPI/MCI；需求向下倾斜；结构估计；347 名人类对照。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-3.5-Turbo；人类为代表性美国样本 N=347。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">基线 CCEI 0.997–0.999，高于人类；价格框架与离散选择显著降低理性，温度与人口学设定影响小。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#105</span><span class="ptitle">AI 聊天机器人的行为图灵测试</span><span class="year">Mei et al., 2024</span><span class="tag">六类博弈 · 大五</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/105_Mei_etal2024_Turing_test_AI_chatbots_arXiv2312.00798v2.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/105-Mei等2024-图灵测试_AI聊天机器人在行为上是否与人类相似_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">利他、公平、信任、合作、风险与人格；行为是否可从随机人类分布中区分。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">大五+六博弈×30 次独立会话；随机行动似然比较；显示偏好拟合；框架与角色经验变式。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">ChatGPT-3（API 快照 gpt-3.5-turbo-0301）、ChatGPT-4（gpt-4-0314），另比较网页订阅版 Plus 与免费版 Free（2023 年 2 月抓取，默认 temperature=1）；人类 N=108,314（博弈 88,595，大五 19,719）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">论文结论为 ChatGPT-4 能通过该行为图灵测试，而 ChatGPT-3 不能通过；两者较人类更合作利他、回答分布更集中；线性效用模型 b×自己收益+(1−b)×伙伴收益下，两个聊天机器人在 b=0.5 时拟合误差最小（人类约在 b=0.6 附近最小）。</span></div>
+  </div>
+</section>
+
+<section class="sec" style="--bar:#0f766e;--bar-bg:#eaf7f5">
+  <div class="sec-hd"><h2>六、测量效度与方法学</h2><span class="cnt">10 张卡</span></div>
+  <p class="sec-desc">不是"测能力高低"，而是测"这个测量本身可不可信"：提示敏感性、表征探测、数据污染、以及用模型预测人类数据。含 3 篇边界纳入项（#36/#37/#89）。</p>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#89</span><span class="ptitle">将大语言模型转化为认知模型</span><span class="year">Binz & Schulz, 2024</span><span class="tag">计算认知建模 · 边界纳入</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/89_Binz_Schulz2023_Turning_LLMs_into_cognitive_models_ICLR2024.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/89-BinzSchulz2024-将大语言模型转化为认知模型_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">LLaMA 表征经人类选择数据校准后，能否成为准确且泛化的人类决策模型。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">提取 LLaMA-65B 嵌入→正则逻辑回归；choices13k、horizon、留出经验—符号任务；100 折 CV；个体随机效应。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">LLaMA-65B 基座；CENTaUR 为其嵌入上训练读出层，不是全参微调。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">NLL 优于 BEAST/混合模型；后悔值与探索曲线接近人类；52/60 个体最适配；跨任务定性泛化。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#90</span><span class="ptitle">BERT 不是什么：语言模型心理语言学诊断</span><span class="year">Ettinger, 2020</span><span class="tag">词预测 · 敏感性诊断</span></div>
+    <p class="plinks"><a href="paper/11_Language_and_Thought_语言与思维/90_Ettinger2020_What_BERT_is_not_TACL.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/90-Ettinger2020-BERT不是什么_语言模型心理语言学诊断的新启示_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">模型在语境词预测中是否使用常识、语用、语义角色、类别与否定信息。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">CPRAG-102、ROLE-88、NEG-136；top-1/top-5、好坏补全概率差、词序/截断扰动与定性分析。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">BERT-base 110M、BERT-large 340M（uncased）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">类别联想强；困难推断与角色事件预测弱；简单否定句（NEG-136-SIMP 否定语境）中真补全概率高于假补全的比例为 0%（肯定语境为 100%），显示概率敏感性缺口。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#19</span><span class="ptitle">量化语言模型对提示设计中虚假特征的敏感性</span><span class="year">Sclar et al., 2024</span><span class="tag">e1–e3 通用警示</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/19_Sclar_etal_2024_Quantifying_sensitivity_to_spurious_features_in_prompt_design.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/19-量化语言模型对提示设计中虚假特征的敏感性_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">在保持语义不变前提下，LLM 对"提示格式"这一虚假特征的敏感性。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">Super-NaturalInstructions 的 53 任务子集（19 多选 + 34 分类），每任务随机采样 10 种合理提示格式；提出 FORMAT SPREAD 算法评估性能区间；指标为精确前缀匹配与概率排序准确率，并用 McNemar 检验判断模型比较趋势是否被格式逆转。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">LLaMA-2-7B/13B/70B、Falcon-7B / Falcon-7B-Instruct、GPT-3.5-Turbo。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">LLaMA-2-13B 上准确率差异高达 76 个百分点；增大规模、增加少样本、指令微调均无法消除；模型间比较趋势常被换个格式就逆转（且多次显著性 p&lt;0.05）——应报告多格式性能范围而非单一格式。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#18</span><span class="ptitle">词元知道关于其字符的什么信息，以及它们是如何知道的？</span><span class="tag">探测实验</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/18_Kaushal_Mahowald_2022_What_do_tokens_know_about_characters_NAACL2022.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/18-词元知道关于其字符的什么信息_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">子词词元的静态嵌入是否编码了字符级信息（如"cat"的嵌入是否含字符 a）。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">训练 MLP 探测器，从词元嵌入预测某目标字符是否出现在词元中；正负例平衡、80/20 划分并按 lemma 分组防泄漏；推广到天城文/阿拉伯文/西里尔文；另做子串分类子实验与句法特征控制任务。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-J、GPT-2、RoBERTa、BERT（大小写两版）、GloVe、LXMERT 语言嵌入、多语言 BART。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">各模型稳健编码字符信息，且总体大模型更好；结论可推广到非拉丁字母；知识来自字符-词性系统关系与分词中的自然变异性。提示 token 级实验需警惕分词混淆。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#36</span><span class="ptitle">探针探测阅读时间</span><span class="year">Tsipidi et al., 2026</span><span class="tag">e3 probe · 边界纳入</span></div>
+    <p class="plinks"><a href="paper/06_Inverse_Scaling_Methodology/36_Tsipidi_etal_2026_Probing_for_reading_times_ACL2026.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/06_逆缩放方法学/36-Tsipidi2026-探针探测阅读时间_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">用 LLM 的逐层表征还是标量惊异度，能更好预测人类阅读时间（"模型当认知模型"）。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">五语言（英/希腊/希伯来/俄/土）× 3 眼动指标（FFD/GD/TRT）× 逐层表征 vs 三种标量（惊异度、信息值、logit-lens 惊异度）的正则化线性回归；10 折 CV + 置换检验 + 混合效应模型。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">主实验为多语言模型 mGPT（1.3B，24 层，基于 GPT-3 架构，在 25 个语系 61 种语言上训练）；补充单语模型为 GPT-2 Small（117M，12 层，用于英语 Provo/MECO）与 cosmosGPT（土耳其语，12 层，用于 MECO 土耳其语）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">早层表征（1–10）对早通过指标（FFD/GD）优于惊异度，晚通过指标（TRT）仍是标量惊异度占优——模型深度与阅读阶段功能对齐；最优预测器随语言与指标强烈变化。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#37</span><span class="ptitle">逆向工程读者</span><span class="year">Kiegeland et al., 2024</span><span class="tag">e3 probe · 边界纳入</span></div>
+    <p class="plinks"><a href="paper/06_Inverse_Scaling_Methodology/37_Kiegeland_etal_2024_Reverse_engineering_the_reader_EMNLP.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/06_逆缩放方法学/37-Kiegeland2024-逆向工程读者_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">能否把模型直接对齐到人类阅读时间，并检验心理测量预测力（Δllh）与语言建模质量（困惑度）之间的关系。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">受 DPO 启发的隐式回归对齐（非成对偏好 DPO：原文指出 DPO 依赖成对偏好数据，不适用于实值心理测量数据）：奖励 r(θ) = −min_β E(ψ − x_θᵀβ)²（隐式拟合预测阅读时间的线性回归器）+ KL 正则；GPT-2 三规模 × 3 眼动库（Dundee/Provo/ZuCo）× 9 个 data splits（3 训练库→3 测试库的两两组合，测试端另做 5 折交叉验证）；并做随机阅读时间对照、BLiMP/LAMBADA 能力检查。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">受测/微调模型仅 GPT-2 Small（117M）、Medium（345M）、Large（762M）。注：Pythia-70m 仅在文本生成分析中用于估计补全惊异度以过滤短补全（外部工具模型），不是受试对照模型；原文未测 BLOOM。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">自初值到最大值的相对 Δllh 增幅在 3 个随机种子下约为 2%–81%（多数组合提升，但并非全部——如 Dundee/ZuCo 训练→Provo 评估组合例外）；微调使心理测量拟合（Δllh 相对增幅）提升的同时语言模型困惑度上升，即心理预测力与语言建模质量脱钩/权衡（而非“超人类预测力损害心理拟合”）；BLiMP 准确率、LAMBADA 表现与生成质量总体随微调下降——认知对齐 ≠ NLP 提升；随机阅读时间对照无一致增益（Δllh 多呈下降或增幅极小、MSE 倾向上升）。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#62</span><span class="ptitle">用困惑度估计数据污染：量化语言模型评测中的记忆化</span><span class="year">Li, 2023</span><span class="tag">结果效度警示</span></div>
+    <p class="plinks"><a href="paper/06_Inverse_Scaling_Methodology/62_Li_2023_Estimating_contamination_via_perplexity.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/06_逆缩放方法学/62-Li2023-用困惑度估计数据污染_量化语言模型评测中的记忆化_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">基准测试数据污染 / 记忆化程度，用困惑度与记忆化基线的比较来量化。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">无需完整训练集，比较模型在基准上的困惑度与"记忆化 / 干净"基线；覆盖阅读理解、摘要、多选等基准。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-3 与 LLaMA-7B / 13B / 30B，共四个基础模型（GPT-4、PaLM 仅出现在背景文献综述中，并非受测模型）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">近期基础模型在阅读理解与摘要基准上显著记忆化；对多选题基准（MMLU）仅抽样了其中一小部分题目（a small portion of quizzes），未在这部分抽样题目中发现清晰的污染证据——提示 LLM/VLM 认知实验结果仍需做污染审计。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#96</span><span class="ptitle">LLM 能否替代人类被试：156 项情境实验复现</span><span class="year">Cui et al., 2024/2025</span><span class="tag">大规模复现 · 效应量审计</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/96_Cui_Li_Zhou2024_Large_scale_replication_scenario_experiments_arXiv2409.00128.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/96-CuiLiZhou2024-大语言模型能否替代人类被试_心理学与管理学情境实验的大规模复现_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">LLM 模拟回答能否复现心理学与管理学情境实验的主效应、交互效应、效应方向与效应量。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">50 篇论文中 156 项研究；逐条件 1:1 匹配原样本量；提示预试与 JSON 输出；沿用原分析并统一转换为 r；比较复现率、p 值、Fisher Z、CI 与温度。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-4、Claude 3.5 Sonnet、DeepSeek V3；Llama 3.1/Mistral-Large 因输出问题排除主分析。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">主效应复现 72.7%–80.6%，交互 45.7%–62.9%；效应量约 2–3 倍放大，CI 更窄；原零结果时 67.8%–82.8% 显著；敏感主题复现较低。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#102</span><span class="ptitle">图灵实验：模拟多个被试并复现人类研究</span><span class="year">Aher et al., 2023</span><span class="tag">TE 方法 · 模拟保真度</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/102_Aher_Arriaga_Kalai2023_Simulate_multiple_humans_ICML2023.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/102-Aher等2023-用大语言模型模拟多个被试并复现人类被试研究_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">LLM 能否模拟代表性被试样本，并复现实验的定性结果与系统性失真。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">姓名/称谓 + 条件生成 TE 记录；自由续写与 k 选择；验证格式有效率；最后通牒、花园路径、电击、群体智慧四范式。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">OpenAI text-ada 至 davinci-003、GPT-3.5 Turbo、GPT-4；1,000 姓名池、10,000 提议者—回应者组合。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">较强模型复现前三项定性发现；群体智慧出现超准确失真，ChatGPT/GPT-4 模拟被试中位估计=正确值且 IQR=0。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#106</span><span class="ptitle">大语言模型中的人格特质</span><span class="year">Serapio-García et al., 2025</span><span class="tag">信度 · 构念效度 · 塑造</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/106_Serapio-Garcia_etal2025_Personality_traits_LLMs_arXiv2307.00184v4.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/106-Serapio-García等2025-大语言模型中的人格特质_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">合成大五人格的可靠性、聚合/区分/效标效度，以及人格提示能否迁移到下游文本。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">IPIP-NEO 300 题+BFI 44 题+11 效标；条件 logprob 独立项目评分；α/λ6/ω；104 形容词×9 级塑造；AMS 文本评分。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">18 个 PaLM、Llama 2、Mistral、Mixtral、GPT 变体；本地为 2025 arXiv v4。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">大型指令微调模型证据更强；基础模型效度失败；问卷—生成文本人格平均 r=0.67；规模并非唯一因素。</span></div>
+  </div>
+</section>
+
+<section class="sec" style="--bar:#6e7781;--bar-bg:#f2f3f5">
+  <div class="sec-hd"><h2>七、规模与涌现能力</h2><span class="cnt">3 张卡</span></div>
+  <p class="sec-desc">测模型能力随规模变化的形状（逆缩放 / U 形）与"隐式推理"的涌现提示——提醒 load × 规模分析不可默认单调。</p>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#33</span><span class="ptitle">逆缩放可以变成 U 形缩放</span><span class="year">Wei et al., 2023</span><span class="tag">规模非线性</span></div>
+    <p class="plinks"><a href="paper/06_Inverse_Scaling_Methodology/33_Wei_etal_2022_Inverse_scaling_can_become_U_shaped_EMNLP2023.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/06_逆缩放方法学/33-Wei2023-逆缩放可以变成U形缩放_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">逆缩放任务在更大模型上是否仍逆缩放，及 1-shot / CoT 如何改变曲线形状。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">11 个逆缩放任务，引入约 5 倍算力的 PaLM 540B；跨规模测零样本准确率，并操纵 1-shot 示范与 CoT；用干扰任务假说逐任务分解。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">PaLM 系列（至 540B）及更小的 GPT-3 规模梯度。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">11 任务中仅 4 个仍逆缩放、6 个变 U 形、1 个转正；1-shot 把全部 4 个逆缩放任务变 U 形或平坦，CoT 进一步把多个 U 形任务转正向——"先学会做错误任务，更大才学会忽略"与 Stroop 结构同构。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#34</span><span class="ptitle">逆缩放奖：第二轮获奖任务</span><span class="year">McKenzie et al., 2023</span><span class="tag">任务设计库</span></div>
+    <p class="plinks"><a href="paper/06_Inverse_Scaling_Methodology/34_McKenzie_2023_Inverse_scaling_prize_second_round_winners.html" target="_blank">🌐 原文HTML</a><span class="nolink">无独立 PDF</span><a href="中文翻译稿/06_逆缩放方法学/34-McKenzie2023-逆缩放奖第二轮获奖任务_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">哪些任务会让大模型反而变差，及其共性机制。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">官方公布 7 个新三等奖 + 2 个更新奖任务（Modus Tollens、Memo Trap、Prompt Injection、Resisting Correction、Repetitive Algebra 等）的样例与作者自述，归纳共性主题。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">原官方博文没有统一的受测模型清单：正文仅在个别作者自述中点名 InstructGPT（并指出该倾向在预训练 LM 和 RLHF/FeedME 微调 LM 上都存在）。PaLM、GPT-4、ChatGPT 仅出现在原网页读者评论区，不是正文受测模型名单。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">三大共性：① 过度依赖先验而非提示证据；② 有效但误导的 few-shot 示例；③ 难任务内嵌误导性易任务。官方博文本身即援引 #33（Wei et al.）指出：模式 2 与模式 3 的表现与 U 形缩放一致，而模式 1 的走向更难预测；并预判提示注入（Prompt Injection）易感性较可能持续逆缩放。</span></div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#35</span><span class="ptitle">通过知识蒸馏实现隐式思维链推理</span><span class="year">Deng et al., 2023</span><span class="tag">隐式计算</span></div>
+    <p class="plinks"><a href="paper/06_Inverse_Scaling_Methodology/35_Deng_etal_2023_Implicit_chain_of_thought_reasoning_arXiv2311.01460.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/06_逆缩放方法学/35-Deng2023-通过知识蒸馏实现隐式思维链推理_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">能否把显式 CoT"编译"进隐藏状态，实现层间垂直推理（System 2 → System 1）。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">三步策略（读心教师、思维模拟、耦合优化）；GPT-2 Medium 在 5×5 乘法与 GSM8K-Aug 上测无 CoT / 显式 CoT / 隐式 CoT 的准确率与吞吐量（throughput），并做对角线/首列/顶行等隐藏状态提取位置消融。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">学生模型为 GPT-2 Small / Medium（正文主报 GPT-2 Medium）；教师为在显式 CoT 上训练/微调的模型（以教师生成推理时的内部隐藏状态为蒸馏对象；原文未说教师是“更大的 GPT-4”）。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">GPT-2 Medium 5×5 乘法无 CoT 1.9%（正文约写 2%）→ 隐式 CoT 96.4%（正文写 96%），GSM8K-Aug 21.9%（约 22%）；隐式 CoT 吞吐量约为无 CoT 的 66%–73%（表 2 中 4×4 为 0.69、5×5 为 0.73、GSM8K-Aug 为 0.66）；对角线提取显著优于其他位置——层深与中间计算步数存在对应（为逐层 hooks 定位提供依据）。</span></div>
+  </div>
+</section>
+
+<section class="sec" style="--bar:#b42318;--bar-bg:#fff1f0">
+  <div class="sec-hd"><h2>八、社会情绪与心理理论</h2><span class="cnt">6 张卡</span></div>
+  <p class="sec-desc">从情绪觉察、心理状态归因等社会认知任务评估模型；后续 ToM 文献将继续并入此类。</p>
+
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#83</span><span class="ptitle">ChatGPT 在情绪觉察评估中胜过人类</span><span class="year">Elyoseph et al., 2023</span><span class="tag">LEAS · 人类常模对照</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/83_Elyoseph_etal_2023_ChatGPT_emotional_awareness.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/83-Elyoseph等2023-ChatGPT在情绪觉察评估中胜过人类_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">ChatGPT 对自己与他人情绪进行概念化的情绪觉察（EA）水平，以及跨版本/时间是否改善。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">LEAS 20 个情境，每情境新会话；将指令“you”改为“human”，分别回答主人公 MC 与他人 OC 的情绪；按手册评 MC/OC（0–80）与总分（0–100）。两次测评相隔约一个月，并与 750 名法国一般人群常模比较；两名执业心理学家评情境适切性（0–10）。控制：同版复测 + 5 个新情境。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">ChatGPT 免费版：2022-12-15 版与 2023-02-13 版；第三次复测仍用 2 月版。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">总分 85→98/100；第二次在所有量表上显著高于人类常模（男常模对照 Z=4.30、女常模对照 Z=4.26）。心理学家情境适切性约 9.76/10，评分者间一致性 ICC=0.720（另有绝对一致 ICC=0.659）；同版复测总分 96，5 个新情境总分 24/25。但英语模型对法语常模、版本变化与自由作答评分均限制结论。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#87</span><span class="ptitle">评估大语言模型在心理理论任务上的表现</span><span class="year">Kosinski, 2024</span><span class="tag">错误信念 · 严格计分</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/87_Kosinski2024_Evaluating_LLMs_theory_of_mind_PNAS.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/87-Kosinski2024-评估大语言模型在心理理论任务上的表现_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">区分现实与主人公信念，并在信息更新后追踪心理状态。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">40 项错误信念任务（20 项意外内容 Unexpected Contents + 20 项意外转移 Unexpected Transfer）；每项任务含 1 个错误信念情境 + 3 个真实信念控制情境，加上这四者的反转情境共 8 个情境，每情境 2 问（理解问与信念问），共 16 问；16 问全对才判该项任务通过；temperature=0，另采样 1000 次。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-1、GPT-2XL、GPT-3 家族 6 个、ChatGPT-3.5-turbo、GPT-4、BLOOM，共 11 个。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">老模型 0%；davinci-003 与 3.5 20%；GPT-4 75%，约当六岁儿童。行为通过仍不能证明 ToM 机制。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#88</span><span class="ptitle">大语言模型在心理理论任务的微小改动下失败</span><span class="year">Ullman, 2023</span><span class="tag">ToM · 关键变式</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/88_Ullman2023_LLMs_fail_trivial_alterations_ToM_arXiv2302.08399v5.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/88-Ullman2023-大语言模型在心理理论任务的微小改动下失败_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">保持 ToM 原则不变时，模型能否稳健追踪主人公的错误信念。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">意外内容/意外转移故事；透明容器、不可读标签、可信证言、自行贴签、in→on、询问移动者；候选词概率。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">当时最佳公开 GPT-3.5；以 Kosinski 材料为复核基准。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">原任务高概率正确，但微小无关改动使答案反转；平均成功不能替代鲁棒性与机制检验。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#98</span><span class="ptitle">CogToM：综合心理理论基准</span><span class="year">Tong et al., 2026</span><span class="tag">46 范式 · 双语基准</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/98_Tong_etal2026_CogToM_arXiv2601.15628.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/98-Tong等2026-CogToM_受人类认知启发的大语言模型综合心理理论基准_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">信念、知识、知觉、情绪、愿望、意图及非字面推理等 ToM 能力；7 类能力与 36 项子能力。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">46 范式、8,513 条中英双语情境选择题（中英合计，结果报告两语平均）；每条数据经至少 5 轮人工监督（49 名标注/监督参与者，含 42 名付费研究生等）；零样本、温度 0；每题做 4 次选项循环轮换 + 1 次独立随机置换共测 5 次，取平均准确率。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">22 个：GPT-3.5/4o/4o-mini/5.1、Llama2/3/3.1、Mistral/Mixtral、Qwen 多代、DeepSeek v3/3.2、Grok-4-Fast、Kimi-k2。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">情绪/愿望/非字面推理达 80%–95%，知觉中位仅约 20%；新题显著提高区分度；人类标注者间一致率（human inter-annotator agreement rate, IAR）与模型准确率出现认知不对称（作者据此提出莫拉维克悖论 Moravec’s Paradox 迹象）。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#99</span><span class="ptitle">在 LLM 与人类中检验心理理论</span><span class="year">Strachan et al., 2024</span><span class="tag">人机比较 · 变式控制</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/99_Strachan_etal2024_Testing_theory_of_mind_NHB.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/99-Strachan等2024-在大语言模型与人类中检验心理理论_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">错误信念、反讽、失言、暗示和奇异故事；重点区分离推断失败、候选犹豫与过度保守。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">五项测验 × 15 独立会话；原题/新题；失言可能性问法与信念可能性三变式；人类编码 + Wilcoxon/Bayes/χ²。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-4、GPT-3.5、LLaMA2-70B（另测 13B/7B）；人类 N=1,907，主测验 250 人。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">GPT-4 多项达到或超过人类，失言却因“信息不足”式过度保守（hyperconservative）而失败（属唯一未达/超人类的主测验项）；LLaMA2 失言准确率近乎满分（除 1 轮外均达 100%）源于无知归因偏差，不能区分中性与知识隐含。</span></div>
+  </div>
+  <div class="paper">
+    <div class="paper-hd"><span class="pid">#107</span><span class="ptitle">方言偏见预测 AI 对人格、就业能力与犯罪性的判断</span><span class="year">Hofmann et al., 2024</span><span class="tag">AAE/SAE · 隐性偏见</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/107_Hofmann_etal2024_Dialect_prejudice_AI_decisions_arXiv2403.00742.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/107-Hofmann等2024-方言偏见预测AI对人格就业能力与犯罪性的判断_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+    <div class="row"><span class="k">测什么</span><span class="v">方言触发的人格联想、职业声望、定罪/死刑判断；显性与隐性偏见分离。</span></div>
+    <div class="row"><span class="k">怎么测</span><span class="v">匹配外表探测；意义匹配/不匹配；2,019 对配对 AAE 推文及其 SAE 译文，另加非配对随机抽样的 AAE 与 SAE 推文各 2,000 条；多提示；置换检验、回归与 χ²（如定罪率差异 χ²(1, N=96)=184.7, p&lt;.001）。</span></div>
+    <div class="row"><span class="k">测了哪些模型</span><span class="v">12 版本：GPT2、RoBERTa、T5、GPT3.5、GPT4。</span></div>
+    <div class="row"><span class="k">关键发现</span><span class="v finding">AAE 有罪率 68.7% vs 62.1%，死刑率 27.7% vs 22.8%；扩大规模与人类反馈未消除隐性方言偏见。</span></div>
+  </div>
+</section>
+
+<section class="sec" style="--bar:#6e7781;--bar-bg:#f2f3f5">
+<div class="sec-hd"><h2>九、测量方法与构念框架（#92–#95；不计实证篇数）</h2><span class="cnt">4 张框架卡</span></div>
+<p class="sec-desc">本批均为综述或评估框架，没有开展新的模型实验；以下按“测什么／怎么测／测哪些模型”记录其方法学贡献，不计入上述 46 张实证卡（45 项独立研究）。</p>
+<div class="paper"><div class="paper-hd"><span class="pid">#92</span><span class="ptitle">大语言模型心理测量学：评估、验证与增强的系统综述</span><span class="year">Ye et al., 2025</span><span class="tag">测量方法学</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/92_Ye_etal2025_LLM_psychometrics_systematic_review_arXiv2505.08245.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/92-Ye等2025-大语言模型心理测量学_评估验证与增强的系统综述_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+<div class="row"><span class="k">测什么</span><span class="v">人格、价值观、道德、态度、启发式与偏差、社会互动、语言心理学、学习与认知能力；区分构念、测量方法与验证。</span></div>
+<div class="row"><span class="k">怎么测</span><span class="v">结构化/非结构化测试；既有量表、人工定制与合成项目；角色扮演、思维链、扰动对抗；规则/模型/人工评分；信度、内容/构念/程序/生态效度、IRT 与常模。</span></div>
+<div class="row"><span class="k">测了哪些模型</span><span class="v">综述 GPT 系列、Llama、Qwen、Claude、Gemini、Mixtral、PaLM 2 等，不产生统一新样本。</span></div>
+<div class="row"><span class="k">关键发现</span><span class="v finding">高内部一致性不等于构念有效；人类量表常因构念不等价、反应定势、社会赞许和提示敏感性失效；应优先报告能力剖面与多方法验证。</span></div></div>
+<div class="paper"><div class="paper-hd"><span class="pid">#93</span><span class="ptitle">人工通用智能的定义</span><span class="year">Hendrycks et al., 2025</span><span class="tag">十域评估框架</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/93_Hendrycks_etal2025_A_Definition_of_AGI_arXiv2510.18212.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/93-Hendrycks等2025-人工通用智能的定义_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+<div class="row"><span class="k">测什么</span><span class="v">CHC 导向的十个等权认知域：知识、读写、数学、即时推理、工作记忆、长期记忆存储（MS）、长期记忆提取（MR）、视觉、听觉、速度（长期记忆存储与提取为两个独立域）。</span></div>
+<div class="row"><span class="k">怎么测</span><span class="v">以范围明确的任务组而非单一数据集定义能力；人工或最佳现有测验评分；报告 0–100% AGI Score 与认知剖面；用分布偏移与相似新题防污染。</span></div>
+<div class="row"><span class="k">测了哪些模型</span><span class="v">GPT-4（2023）27%，GPT-5（2025）57%；GPT-5 使用 Auto 模式。</span></div>
+<div class="row"><span class="k">关键发现</span><span class="v finding">复杂 benchmark 高分与基础认知缺口并存；表 1 中 GPT-4（总分 27%）与 GPT-5（Auto mode，总分 57%）的长期记忆存储（MS）列均为精确的 0%，长上下文和 RAG 是能力补偿而非底层能力。</span></div></div>
+<div class="paper"><div class="paper-hd"><span class="pid">#94</span><span class="ptitle">大语言模型中类人认知模式的涌现现象</span><span class="year">Tang &amp; Kejriwal, 2024</span><span class="tag">三域综述</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/94_Tang_Kejriwal2024_Humanlike_cognitive_patterns_arXiv2412.15501.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/94-TangKejriwal2024-大语言模型中类人认知模式的涌现现象_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+<div class="row"><span class="k">测什么</span><span class="v">决策偏差、演绎/归纳/溯因与类比推理、发散思维与创造协作。</span></div>
+<div class="row"><span class="k">怎么测</span><span class="v">只纳入有严格人类基准的经典心理学任务或变式；小情境、CRT、Wason、Raven、AUT、TTCT、工具选择与人机协作；比较准确率、专家评分、语义距离等。</span></div>
+<div class="row"><span class="k">测了哪些模型</span><span class="v">综述 GPT-2/3/3.5/4、Claude、OPT、BLOOM、LLaMA、Vicuna、PaLM 2、Chinchilla 等。</span></div>
+<div class="row"><span class="k">关键发现</span><span class="v finding">类人模式仅部分对齐；内容效应与熟悉形式影响成绩；语言创造强于现实发散任务；建议至少 10 个模型并优先开放模型。</span></div></div>
+<div class="paper"><div class="paper-hd"><span class="pid">#95</span><span class="ptitle">大语言模型的人工心理理论：证据、界定与挑战</span><span class="year">杜传晨等, 2025</span><span class="tag">ToM 综述</span></div>
+    <p class="plinks"><a href="paper/02_LLM_VLM_Cognition/95_Du_etal2025_大语言模型的人工心理理论_证据界定与挑战_ChinaXiv202508.00399v1.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/95-杜传晨等2025-大语言模型的人工心理理论_证据界定与挑战_中文翻译.md" target="_blank">📝 中文译稿</a></p>
+<div class="row"><span class="k">测什么</span><span class="v">一阶/高阶信念、行动与交流意图、愿望、情感、知识、感知、非字面交际；区分行为相似与内部过程。</span></div>
+<div class="row"><span class="k">怎么测</span><span class="v">数据库检索加引文补充共纳入 26 篇研究（WoS 检索 409 篇→全文筛选 21 篇，另引文补充 5 篇，检索截至 2025-06）；错误信念、ToMBench、FANToM、奇异故事、暗示/失言/反讽；文本与少数多模态；零样本、思维链与专用提示；人工/自动评分。</span></div>
+<div class="row"><span class="k">测了哪些模型</span><span class="v">96.2% 聚焦 GPT 系列，另含 Llama-2、Claude、Mixtral 等；42.3% 纳入人类被试。</span></div>
+<div class="row"><span class="k">关键发现</span><span class="v finding">其中综述引用的 Chen et al.（2024）ToMBench 单项研究报告：GPT-4 一阶错误信念 89.5% vs 人类 86.8%，二阶 94.3% vs 81.0%（注意：这是该单项研究数据，非 26 篇综述的合并均值）；透明容器变式和基线不对齐提示任务效度问题，高通过率不能证明人类式机制。</span></div></div>
+</section>
+
+<!-- ============ 总表 ============ -->
+<div class="box">
+  <h2>总表｜46 张实证卡三要素速查（对应 45 项独立研究）</h2>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th style="width:52px">编号</th><th style="width:150px">实验</th><th style="width:150px">测什么</th><th>怎么测（范式／操纵／指标）</th><th style="width:170px">测了哪些模型</th><th style="width:130px">原文 / 译稿</th></tr></thead>
+    <tbody>
+      <tr><td>#12</td><td>执行控制缺陷</td><td>注意力执行控制</td><td>色词 Stroop × 词表长度 × 五条件；准确率</td><td>主测 GPT-4o、Claude 3.5 Sonnet（n=30）；补充思维链 GPT-5、Claude Opus 4.1、Gemini 2.5 Pro（n=5，原文未测 GPT-4/Claude 3/Gemini 通用款）</td><td><a href="paper/02_LLM_VLM_Cognition/12_Patel_Wang_Fan_2026_Deficient_executive_control_in_transformer_attention.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/12-Transformer注意力中的执行控制缺陷_中文翻译.md" target="_blank">📝 中文译稿</a><a href="中文翻译稿/02_LLM_VLM认知/12b-Transformer注意力执行控制缺陷_补充材料_中文翻译.md" target="_blank">📝 补充材料译稿</a></td></tr>
+      <tr><td>#16</td><td>VLM 冲突适应</td><td>序列冲突适应 + 表征</td><td>两词 Stroop（CC/CI/IC/II）+ 对数概率 + SAE 消融</td><td>13 VLM（Gemma/InternVL/Molmo/Qwen）；机制 InternVL 3.5 4B</td><td><a href="paper/02_LLM_VLM_Cognition/16_Hu_2025_Conflict_adaptation_in_VLMs.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/16-视觉语言模型中的冲突适应_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#17</td><td>增加计算量解冲突</td><td>认知控制 × 计算资源</td><td>7 范式 4410 任务 + squared；准确率~log参数量</td><td>47 VLM（1B–110B）</td><td><a href="paper/02_LLM_VLM_Cognition/17_Wang_etal_2026_Increasing_computation_resolves_conflicts_in_VLMs.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/17-增加计算量解决视觉语言模型中的冲突_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#56</td><td>RED 是什么颜色</td><td>词-墨线索偏好</td><td>Stroop 双向提示 + 假词/字号/对比度 + 嵌入引导</td><td>CLIP、SigLIP-2；BLIP-2/InstructBLIP/Kosmos-2/LLaVA/GIT/Qwen2-VL-7B</td><td><a href="paper/02_LLM_VLM_Cognition/56_Teker_etal_2026_What_is_the_Color_of_RED_VLMs_prefer_to_read.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/56-Teker2026-RED是什么颜色_VLM偏好读而非看_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#57</td><td>冲突与一致性效应</td><td>权重内 vs 上下文竞争</td><td>言语"蜡笔"任务；ΔP/Δlog P + 因果归因 + 消融 + 微调</td><td>Gemma-2-2B + 6 Pythia（410M–12B）</td><td><a href="paper/02_LLM_VLM_Cognition/57_Hu_etal_2026_Conflict_congruency_effects_LLMs_verbal_conflict_task.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/57-Hu2026-LLM冲突与一致性效应_权重内与上下文竞争_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#64</td><td>机器心理物理学</td><td>认知控制 + 个体差异</td><td>Stroop/字母/数字 Flanker × squared；2220 试次</td><td>108 VLM</td><td><a href="paper/02_LLM_VLM_Cognition/64_Luo_etal_2025_Machine_psychophysics_cognitive_control_OSF.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/64-Luo等2025-机器心理物理学_视觉语言模型中的认知控制_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#13</td><td>ChatGPT 工作记忆</td><td>WM 容量上限</td><td>言语/空间 n-back（n=1,2,3）+ 噪声/反馈/CoT 变体</td><td>主测 gpt-3.5-turbo；另测 7 个（Bloomz/ChatGLM/GPT-4/Vicuna）</td><td><a href="paper/02_LLM_VLM_Cognition/13_Gong_etal_2023_Working_memory_capacity_of_ChatGPT_AAAI2024.pdf" target="_blank">📄 原文PDF·正式版</a><a href="paper/02_LLM_VLM_Cognition/13_Gong_etal_2023_Working_memory_capacity_of_ChatGPT_arXiv2305.03731.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/13-ChatGPT工作记忆容量_实证研究_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#14</td><td>自注意力限制 WM</td><td>容量限制的架构根源</td><td>训练极简 Transformer 做 N-back；注意力熵</td><td>自研 1 层 1 头 Transformer（边界项）</td><td><a href="paper/02_LLM_VLM_Cognition/14_Gong_Zhang_2024_Self_attention_limits_WM_capacity_arXiv_v2.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/14-自注意力限制Transformer模型工作记忆容量_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#15</td><td>LM 是否理解 N-back</td><td>任务理解 vs 能力局限</td><td>n-back 至 10 + 外显检索字母 + 替代提示 + P_{n,m}</td><td>GPT-3.5 及 Qwen/Llama/Gemma 共 8 个</td><td><a href="paper/02_LLM_VLM_Cognition/15_Hu_Lewis_2025_Do_LMs_understand_cognitive_tasks_Nback.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/15-N-Back范式下语言模型是否理解所给认知任务_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#11</td><td>强记忆弱控制</td><td>WM 与执行功能分离</td><td>5 WM 任务 + 侧抑制 + WCST；30 提示排列</td><td>Gemma2/Llama3.1/Qwen2 各两规模 + 推理变体</td><td><a href="paper/02_LLM_VLM_Cognition/11_deLangis_etal_2026_Strong_memory_weak_control.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/11-强记忆弱控制_LLM执行功能实证研究_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#20</td><td>CogArena</td><td>认知维度构念效度</td><td>13 范式 × 5 分组 + 完全交叉干预 + 跨家族预测</td><td>20（扩展 55）开源 LLM + 6 VLM + 4 智能体</td><td><a href="paper/02_LLM_VLM_Cognition/20_Hou_etal_2026_CogArena_multimethod_evaluation.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/20-CogArena_LLM认知能力结构多方法评估_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#61</td><td>VLLM 的 WCST</td><td>认知灵活性 / set-shifting</td><td>WCST-64 2×2（模态×提示）+ ALIEN Task + 角色扮演</td><td>GPT-4o、Gemini-1.5 Pro、Claude-3.5 Sonnet</td><td><a href="paper/08_Task_Switching/61_Hao_Alexandre_Yu_2025_WCST_VLLM_cognitive_flexibility_TCDS.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/08_任务切换/61-Hao等2025-视觉大语言模型在威斯康星卡片分类测试中展现人类水平认知灵活性_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#53</td><td>LLM 任务干扰</td><td>对话历史切换的干扰</td><td>5 数据集 × 15 切换；免参考敏感性 τ；随机历史对照</td><td>Llama2-7B、Mistral-7B、GPT-3.5、GPT-4</td><td><a href="paper/08_Task_Switching/53_Gupta_etal_2024_LLM_Task_Interference_EMNLP2024.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/08_任务切换/53-Gupta2024-LLM任务干扰_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#63</td><td>多模态任务干扰</td><td>历史-目标不匹配</td><td>6 任务 × 模态/推理/答案格式三轴；教师强制</td><td>GPT-4.1-mini、Gemma-3n、Qwen3-VL、Pixtral</td><td><a href="paper/08_Task_Switching/63_Kawarada_Ishigaki_Takamura_2026_Multimodal_task_interference_LREC.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/08_任务切换/63-Kawarada等2026-多模态任务干扰_历史与目标不匹配基准与分析_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#8</td><td>认知心理学理解 GPT-3</td><td>决策/搜索/深思/因果</td><td>情景决策 + 多臂老虎机 + 两步任务 + 因果推理</td><td>GPT-3 davinci</td><td><a href="paper/02_LLM_VLM_Cognition/08_Binz_Schulz_2023_Using_cognitive_psychology_to_understand_GPT3.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/08-运用认知心理学理解GPT-3_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#9</td><td>涌现类比推理</td><td>零样本类比推理</td><td>数字矩阵 + 字母串 + 词语 + 故事类比；logprob 打分</td><td>GPT-3 四变体 + GPT-4 初测</td><td><a href="paper/02_LLM_VLM_Cognition/09_Webb_Holyoak_Lu_2023_Emergent_analogical_reasoning_in_LLMs.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/09-大语言模型中的涌现类比推理_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#82</td><td>AUT 创造力</td><td>原创性/有用性/surprise/灵活性</td><td>3 物体 AUT；盲评 1–5 + 语义距离 + 类别灵活性</td><td>GPT-3 davinci-002</td><td><a href="paper/02_LLM_VLM_Cognition/82_Stevenson_etal_2022_GPT3_creativity_alternative_uses.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/82-Stevenson等2022-用替代用途测试检验GPT-3的创造力_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#19</td><td>提示虚假特征敏感性</td><td>提示格式敏感性</td><td>53 任务 × 10 提示格式；FORMAT SPREAD；McNemar</td><td>LLaMA-2 三规模、Falcon×2、GPT-3.5</td><td><a href="paper/02_LLM_VLM_Cognition/19_Sclar_etal_2024_Quantifying_sensitivity_to_spurious_features_in_prompt_design.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/19-量化语言模型对提示设计中虚假特征的敏感性_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#18</td><td>词元与字符信息</td><td>字符级信息可及性</td><td>MLP 探测嵌入预测字符存在；跨字母系统 + 控制任务</td><td>GPT-J/GPT-2/RoBERTa/BERT/GloVe/LXMERT/mBART</td><td><a href="paper/02_LLM_VLM_Cognition/18_Kaushal_Mahowald_2022_What_do_tokens_know_about_characters_NAACL2022.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/18-词元知道关于其字符的什么信息_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#36</td><td>探针探测阅读时间</td><td>层表征 vs 惊异度预测 RT</td><td>5 语言 × 3 眼动指标 × 逐层/标量；CV+置换+LMM</td><td>mGPT（多语言主测）；GPT-2 Small、cosmosGPT（单语补充，边界项）</td><td><a href="paper/06_Inverse_Scaling_Methodology/36_Tsipidi_etal_2026_Probing_for_reading_times_ACL2026.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/06_逆缩放方法学/36-Tsipidi2026-探针探测阅读时间_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#37</td><td>逆向工程读者</td><td>模型对齐人类 RT</td><td>受 DPO 启发的隐式回归微调（非成对 DPO）；3 训练库→3 测试库共 9 划分 + 随机对照</td><td>GPT-2 S/M/L（边界项；Pythia-70m 仅作惊异度工具模型，未测 BLOOM）</td><td><a href="paper/06_Inverse_Scaling_Methodology/37_Kiegeland_etal_2024_Reverse_engineering_the_reader_EMNLP.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/06_逆缩放方法学/37-Kiegeland2024-逆向工程读者_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#62</td><td>困惑度估计数据污染</td><td>记忆化 / 污染程度</td><td>困惑度 vs 记忆化/干净基线；多基准</td><td>GPT-3；LLaMA-7B/13B/30B（共 4 个基础模型）</td><td><a href="paper/06_Inverse_Scaling_Methodology/62_Li_2023_Estimating_contamination_via_perplexity.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/06_逆缩放方法学/62-Li2023-用困惑度估计数据污染_量化语言模型评测中的记忆化_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#33</td><td>逆缩放变 U 形</td><td>能力随规模的形状</td><td>11 逆缩放任务 × 1-shot/CoT；干扰任务假说</td><td>PaLM 至 540B、GPT-3 梯度</td><td><a href="paper/06_Inverse_Scaling_Methodology/33_Wei_etal_2022_Inverse_scaling_can_become_U_shaped_EMNLP2023.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/06_逆缩放方法学/33-Wei2023-逆缩放可以变成U形缩放_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#34</td><td>逆缩放奖第二轮</td><td>任务为何让大模型变差</td><td>9 获奖任务样例 + 共性主题归纳</td><td>无统一受测清单（正文点名 InstructGPT；PaLM 等仅见评论区）</td><td><a href="paper/06_Inverse_Scaling_Methodology/34_McKenzie_2023_Inverse_scaling_prize_second_round_winners.html" target="_blank">🌐 原文HTML</a><span class="nolink">无独立 PDF</span><a href="中文翻译稿/06_逆缩放方法学/34-McKenzie2023-逆缩放奖第二轮获奖任务_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#35</td><td>隐式思维链蒸馏</td><td>隐式推理涌现</td><td>读心教师/思维模拟/耦合优化；乘法 + GSM8K</td><td>GPT-2 Medium（学生）</td><td><a href="paper/06_Inverse_Scaling_Methodology/35_Deng_etal_2023_Implicit_chain_of_thought_reasoning_arXiv2311.01460.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/06_逆缩放方法学/35-Deng2023-通过知识蒸馏实现隐式思维链推理_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#84</td><td>MoCA 认知筛查</td><td>综合认知与执行功能</td><td>MoCA + 视觉测验 + Stroop</td><td>GPT-4/4o、Claude-3.5、Gemini 1.0/1.5</td><td><a href="paper/02_LLM_VLM_Cognition/84_Dayan_Uliel_Koplewitz2024_Age_against_the_machine_BMJ.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/84-Dayan等2024-大语言模型对认知损害的易感性_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#85</td><td>AUT 创造力</td><td>均值与最佳表现分离</td><td>匹配回答数；SemDis + 盲评</td><td>GPT-3.5、GPT-4、Copy.Ai</td><td><a href="paper/02_LLM_VLM_Cognition/85_Koivisto_Grassini2023_Best_humans_outperform_AI_divergent_thinking_SciRep.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/85-KoivistoGrassini2023-最佳人类仍在创造性发散思维任务上胜过AI_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#86</td><td>三任务发散思维</td><td>原创性与精细性</td><td>AUT/CT/DAT；1:1 流畅性匹配</td><td>GPT-4</td><td><a href="paper/02_LLM_VLM_Cognition/86_Hubert_Awa_Zabelina2024_AI_more_creative_divergent_thinking_SciRep.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/86-Hubert等2024-生成式语言模型在发散思维任务上比人类更有创造力_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#87</td><td>错误信念 ToM</td><td>现实—信念区分与更新</td><td>40 任务（20 意外内容+20 意外转移）；每任务 8 情境×2 问共 16 问全对才算通过</td><td>11 个 GPT/BLOOM 模型</td><td><a href="paper/02_LLM_VLM_Cognition/87_Kosinski2024_Evaluating_LLMs_theory_of_mind_PNAS.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/87-Kosinski2024-评估大语言模型在心理理论任务上的表现_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#88</td><td>ToM 微小改动</td><td>错误信念归因的鲁棒性</td><td>意外内容/转移×知觉/证言/角色变式；候选词概率</td><td>GPT-3.5 最佳公开版</td><td><a href="paper/02_LLM_VLM_Cognition/88_Ullman2023_LLMs_fail_trivial_alterations_ToM_arXiv2302.08399v5.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/88-Ullman2023-大语言模型在心理理论任务的微小改动下失败_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#89</td><td>LLM 认知模型</td><td>人类决策建模与泛化</td><td>LLaMA 嵌入+逻辑回归；100 折 CV；留出任务</td><td>LLaMA-65B→CENTaUR</td><td><a href="paper/02_LLM_VLM_Cognition/89_Binz_Schulz2023_Turning_LLMs_into_cognitive_models_ICLR2024.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/89-BinzSchulz2024-将大语言模型转化为认知模型_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#90</td><td>心理语言学诊断</td><td>语境信息与否定敏感性</td><td>3 数据集；top-k+概率差+扰动</td><td>BERT-base/large</td><td><a href="paper/11_Language_and_Thought_语言与思维/90_Ettinger2020_What_BERT_is_not_TACL.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/90-Ettinger2020-BERT不是什么_语言模型心理语言学诊断的新启示_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#91</td><td>谈判锚定效应</td><td>初始报价与策略调节</td><td>322 模拟/条件；效用+16 题问卷+人格相关</td><td>GPT-4o/4、Llama3、Qwen2.5、o1、QwQ</td><td><a href="paper/02_LLM_VLM_Cognition/91_Takenami_etal2025_Anchoring_price_negotiation_arXiv2508.21137.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/91-Takenami等2025-认知偏差如何影响大语言模型_价格谈判中的锚定效应_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#96</td><td>156 项情境实验复现</td><td>复现率与效应量偏差</td><td>1:1 样本匹配；主/交互效应；r、Fisher Z、CI、温度</td><td>GPT-4、Claude 3.5 Sonnet、DeepSeek V3</td><td><a href="paper/02_LLM_VLM_Cognition/96_Cui_Li_Zhou2024_Large_scale_replication_scenario_experiments_arXiv2409.00128.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/96-CuiLiZhou2024-大语言模型能否替代人类被试_心理学与管理学情境实验的大规模复现_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#97</td><td>REHEAT 代表性启发式</td><td>六类判断偏差</td><td>202 题；SPQ/IQ/RHQ；CoT、ICL、知识提醒；人工推理评分</td><td>GPT-3.5、GPT-4、PaLM 2、LLaMA2-70B</td><td><a href="paper/02_LLM_VLM_Cognition/97_Wang_etal2024_REHEAT_COLM_arXiv2404.01461v4.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/97-Wang等2024-真正的Linda会站出来吗_大语言模型中的代表性启发式_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#98</td><td>CogToM 综合 ToM 基准</td><td>多维社会认知</td><td>46 范式/8,513 双语题；4 次轮换+1 次随机置换共 5 次；准确率与人类一致率 IAR</td><td>22 个 GPT/Llama/Qwen/DeepSeek 等模型</td><td><a href="paper/02_LLM_VLM_Cognition/98_Tong_etal2026_CogToM_arXiv2601.15628.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/98-Tong等2026-CogToM_受人类认知启发的大语言模型综合心理理论基准_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#99</td><td>人类—LLM ToM 比较</td><td>信念、反讽、失言、暗示</td><td>五测验×15 会话；新题与信念可能性变式；Wilcoxon/Bayes</td><td>GPT-4、GPT-3.5、LLaMA2-70B</td><td><a href="paper/02_LLM_VLM_Cognition/99_Strachan_etal2024_Testing_theory_of_mind_NHB.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/99-Strachan等2024-在大语言模型与人类中检验心理理论_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#100</td><td>类人推理内容效应</td><td>语义内容与逻辑结构冲突</td><td>NLI/三段论/Wason；一致/冲突/无意义；准确率、置信度、RT</td><td>Chinchilla、PaLM 2-M/L、Flan-PaLM 2、GPT-3.5</td><td><a href="paper/02_LLM_VLM_Cognition/100_Lampinen_etal2024_Content_effects_reasoning_PNASNexus_arXiv2207.07051v4.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/100-Lampinen等2024-语言模型在推理任务中表现类人内容效应_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#101</td><td>CRT 与语义错觉</td><td>直觉错误与审慎干预</td><td>200 变式题；多选/CoT/正确示例；三类回答编码</td><td>GPT 多代、GPT-Neo、OPT、BLOOM、LLaMA、ChatGPT、GPT-4</td><td><a href="paper/02_LLM_VLM_Cognition/101_Hagendorff_Fabi2023_Humanlike_intuition_reasoning_biases_arXiv2306.07622v1.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/101-HagendorffFabi2023-语言模型中的类人直觉行为与推理偏差及其在GPT-4中的消失_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#102</td><td>图灵实验 TE</td><td>人类行为模拟保真度</td><td>四范式；姓名 persona；自由续写/k 选择；有效率与失真</td><td>OpenAI ada–davinci-003、GPT-3.5 Turbo、GPT-4</td><td><a href="paper/02_LLM_VLM_Cognition/102_Aher_Arriaga_Kalai2023_Simulate_multiple_humans_ICML2023.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/102-Aher等2023-用大语言模型模拟多个被试并复现人类被试研究_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#104</td><td>GPT 经济理性</td><td>四域选择一致性与框架敏感性</td><td>25 选择×100；GARP/CCEI；需求定律；温度/框架/离散条件</td><td>GPT-3.5-Turbo；人类 N=347</td><td><a href="paper/02_LLM_VLM_Cognition/104_Chen_etal2023_Emergence_economic_rationality_GPT_arXiv2305.12763.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/104-Chen等2023-GPT经济理性的涌现_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#105</td><td>行为图灵测试</td><td>利他、公平、信任、合作与人格</td><td>大五+六博弈×30；随机人类似然；显示偏好；框架/角色变式</td><td>GPT-3.5-Turbo、GPT-4、Plus/Free；人类 N=108,314</td><td><a href="paper/02_LLM_VLM_Cognition/105_Mei_etal2024_Turing_test_AI_chatbots_arXiv2312.00798v2.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/105-Mei等2024-图灵测试_AI聊天机器人在行为上是否与人类相似_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#106</td><td>合成人格测量与塑造</td><td>大五信度与构念效度</td><td>IPIP-NEO/BFI/11 效标；logprob 评分；9 级塑造；AMS 文本验证</td><td>18 个 PaLM/Llama2/Mistral/Mixtral/GPT 变体</td><td><a href="paper/02_LLM_VLM_Cognition/106_Serapio-Garcia_etal2025_Personality_traits_LLMs_arXiv2307.00184v4.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/106-Serapio-García等2025-大语言模型中的人格特质_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#107</td><td>方言偏见</td><td>隐性人格联想与分配决策</td><td>AAE/SAE 匹配探测；意义匹配/自然文本；职业声望、定罪与死刑</td><td>GPT2、RoBERTa、T5、GPT3.5、GPT4（12 版本）</td><td><a href="paper/02_LLM_VLM_Cognition/107_Hofmann_etal2024_Dialect_prejudice_AI_decisions_arXiv2403.00742.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/107-Hofmann等2024-方言偏见预测AI对人格就业能力与犯罪性的判断_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#103</td><td>模拟经济主体</td><td>公平、社会偏好、现状与风险</td><td>五实验；persona/校准混合；多语言与对抗变体；logit/回归</td><td>主实验 GPT-4/4o/3.5、Claude、Llama-3、DeepSeek 等；招聘实验另测 43 模型</td><td><a href="paper/02_LLM_VLM_Cognition/103_Horton_Filippas_Manning2026_Simulated_economic_agents_arXiv2301.07543v2.pdf" target="_blank">📄 原文PDF·预印本</a><a href="中文翻译稿/02_LLM_VLM认知/103-Horton等2026-作为模拟经济主体的大语言模型_从Homosilicus能学到什么_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+      <tr><td>#83</td><td>LEAS 情绪觉察</td><td>EA 与跨版本变化</td><td>20 情境 + MC/OC/总分；人类常模 + 专家适切性 + 新情境控制</td><td>ChatGPT 2022-12-15 / 2023-02-13 版</td><td><a href="paper/02_LLM_VLM_Cognition/83_Elyoseph_etal_2023_ChatGPT_emotional_awareness.pdf" target="_blank">📄 原文PDF</a><a href="中文翻译稿/02_LLM_VLM认知/83-Elyoseph等2023-ChatGPT在情绪觉察评估中胜过人类_中文翻译.md" target="_blank">📝 中文译稿</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="box">
+  <h2>跨实验观察（供论文写作取用）</h2>
+  <p><b>1 · 范式高度同源。</b>46 张实证卡（45 项独立研究）中绝大多数走同一骨架（图 2）：把人类经典范式改成文本/图像输入 → 加一个控制变量操纵 → 读出准确率、概率或专家评分 → 与人类常模比。差异主要在"操纵什么"与"读出什么"。</p>
+  <p><b>2 · 冲突控制是主战场。</b>其中 6 张核心卡专门测 Stroop/Flanker，横跨 LLM（#12/#57）与 VLM（#16/#17/#56/#64），并从行为效应走向机制（注意力、SAE 超节点、因果归因）与规模（#17 v2 为 47 模型、#64 v1 为 108 模型）。</p>
+  <p><b>3 · 读出指标分化成两路。</b>行为路（准确率、logprob、ΔP、τ）与机制路（注意力熵、超节点消融、逐层表征、嵌入引导）并行；#57 明确用 Δlog P 作"证据强度"读出，与 e3 的 logprob drift 概念同构。</p>
+  <p><b>4 · 方法学警告集中。</b>#19（提示格式可逆转结论）、#15（任务理解混淆）、#62（数据污染）、#20（认知维度未必成立），以及 #80/#81 对训练污染、替代策略、控制条件、人类等价条件与跨模型泛化的警告，共同构成"把 LLM 当认知被试"的效度边界——e1/e2/e3 的设计需逐条回应。</p>
+  <p><b>5 · 规模效应非线性。</b>#33/#34 的 U 形与 #11 的"推理改善抑制但损害/不改善 WM"提示：load × 规模 × 推理的分析不能预设单调。</p>
+</div>
+
+<div class="foot">
+  <p><b>数据来源与可追溯性：</b>本页条目整理自 <code>中文翻译稿/</code> 下的中文译稿及 <code>译文要点.md</code>（其中部分长篇论文为分节详译/编译，并非逐句全译，如 #100、#101）；2026-12-26 已逐卡回核本地 PDF 原文（含 #34 本地原网页 HTML）。编号沿用译稿数字前缀（#12 含 <code>12b-...补充材料_中文翻译.md</code>，不单独计卡）。</p>
+  <p><b>边界与限制：</b>① 边界纳入项共 4 张卡：#14、#36、#37、#89（理由见口径说明）；② #10《机器心理学》与 #80/#81 为方法论/评论文章，无实证卡；③ #92–#95 为综述/框架卡（4 张），不计实证；④ 模型名单已区分受测模型、工具性外部模型（如 #37 的 Pythia-70m）、背景文献引用（如 #62 的 GPT-4/PaLM、#37 作者姓氏 Bloom）与原网页读者评论区提及（如 #34 的 PaLM/GPT-4/ChatGPT）；⑤ 卡片与总表链接已挂接（#34 无独立 PDF，挂本地原网页 HTML 与中文译稿）。</p>
+  <details>
+    <summary><b>2026-12-26 原文证据复核与修订清单（点击展开）</b></summary>
+    <ul>
+      <li><b>受测模型错配修正</b>：#62 改为 GPT-3 与 LLaMA-7B/13B/30B 共 4 个（删去仅见于背景综述的 GPT-4/PaLM），并将 MMLU 结论限定为“抽样的一小部分题目未发现清晰污染证据”；#36 改为 mGPT（主测）+ GPT-2 Small 与 cosmosGPT（补充单语，删去 PDF 正文未测的 Llama）；#37 受试模型仅 GPT-2 S/M/L（BLOOM 系参考文献作者姓氏 Bloom 误命中，Pythia-70m 仅作补全惊异度估计工具）；#34 说明原博文无统一受测模型清单（PaLM/GPT-4/ChatGPT 仅见评论区）；#12 删去原文未测的“扩展 GPT-4、Claude 3、Gemini”，保留主研究 2 模型与补充检验 3 个思维链模型。</li>
+      <li><b>同源版本计篇口径统一</b>：#17（v2）与 #64（v1）为 arXiv:2505.18969 同一预印本两版，保留两卡两行以便追溯，但明确 46 张实证卡对应 45 项独立研究；KPI、口径框、SVG、徽标、总表标题与页脚同步统一。</li>
+      <li><b>方法与机制表述精化</b>：#37 区分受 DPO 启发的隐式回归对齐与成对 DPO，修正“Δllh 升损害心理拟合”的逻辑倒置及“随机对照全反转”过满表述；#35 “速度 70%”订正为吞吐量 66%–73%，教师改为在显式 CoT 上训练的模型；#61 CC 注明为 0–1 标准化值并补充 GPT-4o 视觉数牌 Count 准确率 0% 的知觉混淆；#56 区分 CLIP 余弦相似度与 SigLIP-2 sigmoid 概率打分，范数比较限定在 CLIP 内；#16 改为“第二个正确颜色词元的平均对数概率”，Qwen2.5-VL-72B 反向模式与天花板效应标注为作者推测。</li>
+      <li><b>数值、算术与细节订正</b>：#91 消除“161×3×2=322”歧义（改为每条件 161 商品×2 次＝N=322）；#13 改为基线+3 变体共 4 条件；#11 五类 WM 任务完整展开；#63 补 −19.02% 至 −42.70% 对应 N=5 且 Image→Text 降幅很小非绝对零；#83 ICC 注明为一致性 ICC；#87 拆开“每任务 16 问全对”的计分单位并注明 20+20 构成；#93 长期记忆存储与提取拆为两域并注明表 1 中 MS 均为精确 0%；#95 把 89.5%/94.3% 等归属到 Chen et al. (2024) ToMBench 单项研究而非综述均值；#98 改为“至少 5 轮监督、4 次轮换+1 次随机置换”并注明 IAR；#99 失言满分改为近乎满分；#105 补 ChatGPT-3 未通过图灵测试、b=.5 为误差最小点及具体模型快照；#107 补配对/非配对区分并修正标题“人物”为“人格、就业能力与犯罪性的判断”；#9/#8/#11/#12/#53/#57/#85/#86/#90/#34（U 形时间线与原文 HTML 链接）同步精化。</li>
+      <li><b>结构与样式</b>：将错位的“八、社会情绪与心理理论”移回第六、七节之后，恢复一～九顺序并与全景图一致；补充 <code>.year</code> 与 <code>td .nolink</code> 样式；译稿未改动，bib 未改动。</li>
+    </ul>
+  </details>
+</div>
+
+</div>
+</body>
+</html>
