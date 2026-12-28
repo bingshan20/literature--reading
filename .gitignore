@@ -1,0 +1,5 @@
+# 本地旧版 HTML 备份快照（git 已存历史版本，无需入库）
+_backups/
+
+# 下载暂存目录（内含正式 PDF 的逐字节重复副本与 staging 文件）
+_download_*/
